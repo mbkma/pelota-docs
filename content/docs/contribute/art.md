@@ -16,10 +16,11 @@ Krita or Inkscape), also as `.png` and `.svg`.
 ## How a player's look is built
 
 A player has a **body**: a rigged model with its meshes (body, eyes, eyebrows, eyelashes, hair and
-the kit: shirt, shorts, socks, shoes, headband and wristbands). Bodies are generated in Blender
+the kit: shirt, shorts, socks, shoes, headband and wristbands, and for some a beard, a cap, a
+polo collar or a chain). Bodies are generated in Blender
 from presets, never modeled by hand, and they all share one skeleton, so every animation plays on
 every body (see [Animation](../../how-it-works/animation/)). Players without a body of their own
-get one of the generic bodies (`generic_a` to `generic_h`), the one about their height.
+get one of the generic bodies (`generic_a` to `generic_l`), the one about their height.
 
 On top of the body, each player has an **appearance**: their skin tone, eye color and hair color,
 and their **kit design**, the colors and patterns of everything they wear. Anything an appearance
@@ -28,13 +29,14 @@ colors.
 
 | Part | Set by | Choices |
 |---|---|---|
-| Shape, face, hair style | the body's preset | anything MPFB can do |
+| Shape, face | the body's preset | anything MPFB can do |
+| Hair style, brows, beard, headwear | `tools/blender/player_looks.py` in pelota-files | its tables of styles |
 | Skin | appearance: skin texture and tint | `assets/textures/players/skin/` |
 | Eyes | appearance: eye texture | `assets/textures/players/eyes/` |
-| Hair, eyebrows, eyelashes | appearance: hair color | any color |
+| Hair, eyebrows, beard | appearance: hair color, beard color | any color |
 | Shirt, shorts, socks | kit design: a pattern and up to three colors | `assets/textures/players/kit/<garment>_<pattern>.png`, or none for plain |
 | Shoes | kit design: upper, sole and trim color | |
-| Headband, wristbands | kit design: worn or not, and their color | |
+| Headband, wristbands, cap | kit design: worn or not (a cap belongs to the body), and their color | |
 
 A pattern is a mask: where it is green the garment takes the second color, where it is blue the
 trim color, elsewhere the main color. The appearances are in
@@ -75,10 +77,17 @@ lines there).
 ### Make a preset
 
 In Blender, create a human with MPFB (**New human**), shape them in the **Model** tab (body, face,
-age, heritage) and give them eyebrows, eyelashes and hair under **Apply assets**. For a real
+age, heritage) and give them eyelashes under **Apply assets**. For a real
 player, work from photos of the front and the side. Save it with **Presets → Save human preset**
 and copy the `.json` into `pelota-files/player/presets/` under the player's name. Only the shape
-and the hair, eyebrows and eyelashes count: the rig, the kit and all materials are the game's.
+and the eyelashes count: the rig, the kit and all materials are the game's.
+
+### Choose the hair, brows, beard and headwear
+
+Add the player to `LOOKS` in `tools/blender/player_looks.py`: a hair style, the shape of the brows,
+a beard, a headband or a cap, a polo collar. The top of the file explains every value. The hair is made
+of cards with painted strands (`make_hair_textures.py`). Work from photos, for reference only: photos
+do not go into the repositories.
 
 ### Generate the body
 
@@ -87,9 +96,8 @@ blender -b --python tools/blender/generate_players.py -- [--preview <folder>] <n
 ```
 
 This writes `assets/models/players/<name>/<name>.glb`. Without a name, every preset is generated;
-`--preview` also renders a front and a face view. A new body needs its import settings once:
-copy the `.glb.import` file of another player next to it and fix the path in it (it sets the
-retarget bone map `scenes/player/rig/mpfb_bone_map.tres` and the import script
+`--preview` also renders a front and a face view. A new body gets the import settings of the
+`default` one (the retarget bone map `scenes/player/rig/mpfb_bone_map.tres` and the import script
 `scenes/player/rig/player_body_import.gd`).
 
 ### Give the player their body and look
