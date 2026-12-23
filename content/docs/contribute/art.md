@@ -15,111 +15,96 @@ Krita or Inkscape), also as `.png` and `.svg`.
 
 ## How a player's look is built
 
-A player has a **body**: a rigged model exported from Blender with its meshes (body, shirt,
-shorts, shoes, hair, ...). Players without a body of their own use the default body. Every body
-has the same skeleton layout, so all animations play on every body (see
-[Animation](../../how-it-works/animation/)).
+A player has a **body**: a rigged model with its meshes (body, eyes, eyebrows, eyelashes, hair and
+the kit: shirt, shorts, socks, shoes, headband and wristbands). Bodies are generated in Blender
+from presets, never modeled by hand, and they all share one skeleton, so every animation plays on
+every body (see [Animation](../../how-it-works/animation/)). Players without a body of their own
+get one of the generic bodies (`generic_a` to `generic_h`), the one about their height.
 
-On top of the body, each player has an **appearance** with the textures and colors of its parts.
-Anything a player's appearance leaves empty is taken from the **base appearance**, so a new
-player often only needs a few colors and textures.
+On top of the body, each player has an **appearance**: their skin tone, eye color and hair color,
+and their **kit design**, the colors and patterns of everything they wear. Anything an appearance
+leaves empty is taken from the **base appearance**, so a new player often only needs a few
+colors.
 
-| Part | Texture | Color |
+| Part | Set by | Choices |
 |---|---|---|
-| Body (skin and face) | skin texture | skin tint |
-| Shirt, shorts, shoes | ✓ | tint (multiplies the texture; a plain color without one) |
-| Hair | strand shape (alpha) | hair color |
-| Racket | frame texture, strings texture | — |
+| Shape, face, hair style | the body's preset | anything MPFB can do |
+| Skin | appearance: skin texture and tint | `assets/textures/players/skin/` |
+| Eyes | appearance: eye texture | `assets/textures/players/eyes/` |
+| Hair, eyebrows, eyelashes | appearance: hair color | any color |
+| Shirt, shorts, socks | kit design: a pattern and up to three colors | `assets/textures/players/kit/<garment>_<pattern>.png`, or none for plain |
+| Shoes | kit design: upper, sole and trim color | |
+| Headband, wristbands | kit design: worn or not, and their color | |
 
-The appearances are in `scenes/player/resources/appearances/`; open one in Godot's inspector to
-see all fields. A player's body is set in their player data (`scenes/player/resources/data/`).
+A pattern is a mask: where it is green the garment takes the second color, where it is blue the
+trim color, elsewhere the main color. The appearances are in
+`scenes/player/resources/appearances/`; open one in Godot's inspector to see all fields. A
+player's body is set in their player data (`scenes/player/resources/data/`). The materials all
+players are drawn with are in `scenes/player/materials/`.
 
-## Creating a player model
+## The player pipeline
 
-Players are made with **MPFB**, the MakeHuman add-on for Blender, which builds realistic people
-with a ready rig.
-
-{{% steps %}}
-
-### Install Blender and MPFB
-
-Install [Blender](https://www.blender.org/download/) (4.0 or newer). In Blender, open
-**Edit → Preferences → Extensions**, search for **MPFB**, install and enable it.
-
-### Install the MakeHuman assets
-
-Download the
-[system assets](https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip)
-(CC0). In the MPFB side panel, go to **Settings → Assets** and point it at the ZIP file (no need
-to unpack it).
-
-### Start from the base player
-
-Open
-[`player/base_player.blend`](https://github.com/mbkma/pelota-files/raw/refs/heads/main/player/base_player.blend)
-from pelota-files and select the human. It already has the game's rig and proportions.
-
-### Shape the person
-
-In MPFB's **Model** tab, adjust body (height, weight, muscle), face and skin. For a real
-player, work from photos of the front and the side.
-
-### Dress them
-
-In **Apply Assets**, choose clothes and hair. Keep the clothes as separate meshes: the game
-colors and textures shirt, shorts and shoes independently.
-
-### Bake the animations
-
-The game rig (`game-rig`) copies the MPFB control rig with bone constraints. Bake the actions you
-want in the game onto it, one NLA track per animation named `g_<animation>` (for example
-`g_forehand`). The export mutes the constraints, so only the baked tracks count.
-
-### Share it
-
-Open a pull request on [pelota-files](https://github.com/mbkma/pelota-files) with your `.blend`
-file and a few renders, and describe the player. See the
-[MPFB documentation](https://static.makehumancommunity.org/mpfb.html) for more.
-
-{{% /steps %}}
-
-## Getting a player into the game
-
-Bodies and animations are exported with a script, never edited by hand in Godot. Everything
-Godot needs to do with them (the skeleton mapping, the racket and head attachments, the animation
-markers) happens on import, so exporting again is all it takes to update a player.
+Everything runs in Blender with **MPFB**, the MakeHuman add-on, which builds realistic people.
+The scripts are in the game's `tools/blender/` folder; their sources (presets and kit garments)
+live in `player/` in [pelota-files](https://github.com/mbkma/pelota-files), checked out next to
+the game.
 
 {{% steps %}}
 
-### Add the player to the export list
+### Install Blender, MPFB and the asset packs
 
-In `tools/blender/player_assets.json`, add the body: the `.blend` file, the name of its rig, the
-output file (`assets/models/players/<name>/<name>.glb`) and which Blender object is which mesh
-slot (`Body`, `Shirt`, `Shorts`, `Shoes`, `Hair`; further meshes such as the eyes keep any name).
+Install [Blender](https://www.blender.org/download/) (5.2 or newer). In Blender, open
+**Edit → Preferences → Extensions**, search for **MPFB**, install and enable it. Download these
+[MakeHuman asset packs](https://static.makehumancommunity.org/assets/assetpacks.html) and install
+each in the MPFB side panel under **Settings → Assets** (no need to unpack them):
+`makehuman_system_assets` (CC0), `hair01` (CC0) and `pants03` (CC BY).
 
-### Export
+### Build the kit (only when it changes)
 
 ```sh
-blender -b --python tools/blender/export_player_assets.py -- <name>
+blender -b --python tools/blender/make_player_kit.py
+blender -b --python tools/blender/make_player_textures.py
 ```
 
-Without a name, every body and animation set in the list is exported. Paths in the list are
-relative to the game's project folder, with pelota-files checked out next to it. The `.blend`
-file is only read, never saved.
+The first script makes the kit garments as MPFB clothes in `pelota-files/player/kit/`: the shirt,
+shorts and shoes are adopted from the asset packs (see `ADOPTED` at the top of the script), the
+socks, headband and wristbands are made from the body. The second makes the textures: skin tones,
+eye colors, the detail maps, and every garment's patterns (see `PATTERNS`; a new pattern is a few
+lines there).
 
-### Set up the import once
+### Make a preset
 
-For a new body, open the exported `.glb` in Godot's import dock. Under **Skeleton → Retarget**,
-set the bone map to `scenes/player/rig/game_rig_bone_map.tres`, and set the import script to
-`scenes/player/rig/player_body_import.gd`. Use the existing materials in `assets/materials/` for
-the meshes, then reimport. These settings are kept in the `.glb.import` file next to it, so
-later exports reimport on their own.
+In Blender, create a human with MPFB (**New human**), shape them in the **Model** tab (body, face,
+age, heritage) and give them eyebrows, eyelashes and hair under **Apply assets**. For a real
+player, work from photos of the front and the side. Save it with **Presets → Save human preset**
+and copy the `.json` into `pelota-files/player/presets/` under the player's name. Only the shape
+and the hair, eyebrows and eyelashes count: the rig, the kit and all materials are the game's.
 
-### Give the player their body
+### Generate the body
 
-Set the `.glb` as **Body** in the player's data.
+```sh
+blender -b --python tools/blender/generate_players.py -- [--preview <folder>] <name>
+```
+
+This writes `assets/models/players/<name>/<name>.glb`. Without a name, every preset is generated;
+`--preview` also renders a front and a face view. A new body needs its import settings once:
+copy the `.glb.import` file of another player next to it and fix the path in it (it sets the
+retarget bone map `scenes/player/rig/mpfb_bone_map.tres` and the import script
+`scenes/player/rig/player_body_import.gd`).
+
+### Give the player their body and look
+
+Set the `.glb` as **Body** in the player's data, and set their appearance.
 
 {{% /steps %}}
+
+Share new presets and kit changes with a pull request on
+[pelota-files](https://github.com/mbkma/pelota-files), with a few renders.
+
+## Animations
+
+Animations are made on the rig in `player/player_djokovic.blend` in pelota-files and exported
+with `tools/blender/export_player_assets.py` (see [Animation](../animation/)).
 
 ## Rackets
 
