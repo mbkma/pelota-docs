@@ -37,6 +37,10 @@ these animations then fixes what retargeting alone cannot:
   around the handle. Its wrist is turned so the racket points forward and slightly up at the
   middle of the arm swing, and it takes up half of the swing so the racket head stays clear of
   the legs.
+- **The grip:** in every animation the right hand closes around the end of the handle, and the left hand
+  takes hold of the racket whenever the animation brings it close: the handle for a two-handed backhand, the
+  throat while waiting. A skeleton modifier (`scenes/player/rig/racket_grip_modifier.gd`) does this on top of
+  the animation, with finger poses you can edit (`right_grip.tres`, `left_grip.tres`).
 
 ## The animation tree
 

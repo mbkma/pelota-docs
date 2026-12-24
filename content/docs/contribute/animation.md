@@ -11,7 +11,7 @@ practical guide.
 
 | Kind | Examples | Requirements |
 |---|---|---|
-| **Locomotion** | walk, run, side shuffle, crossover step, backpedal, split step | A clean, looping step cycle, recorded in place or moving forward (the import removes the travel) |
+| **Locomotion** | walk, jog, run, side shuffle, crossover step, backpedal, split step | A clean, looping step cycle, recorded in place or moving forward (the import removes the travel) |
 | **Strokes** | forehand, backhand, slice, volleys, drop shots, serve | Starts and ends near the ready pose; one clear moment of contact |
 | **Others** | celebrations, walking between points, toweling | Start and end in the idle pose |
 
@@ -20,9 +20,9 @@ practical guide.
 Strokes are baked on the game rig in Blender (see
 [Creating a player model](../art/#creating-a-player-model)) and exported as an **animation set**
 with `tools/blender/export_player_assets.py`. The import keeps only the bones of the game's
-skeleton profile, so a stroke plays on every player's body. Today there are forehands and
-backhands for low, normal and high balls, an open-stance forehand, a slice and the serve;
-volleys, drop shots and more variety are very welcome. Each stroke needs:
+skeleton profile, so a stroke plays on every player's body. Today there are forehands, backhands,
+returns, slices, volleys, drop shots and serves, most of them for low, normal and high balls; more
+variety is very welcome. Each stroke needs:
 
 {{% steps %}}
 
@@ -52,6 +52,17 @@ animation and the stroke types it plays. You do not place a contact point: the g
 where the racket's sweet spot is at the `hit` marker, on each player's body. Clips of the same
 stroke type are blended by the height of the ball.
 
+A groundstroke clip also has a **Stance**: *Open* (the feet side by side to the net) or *Closed* (the
+front foot stepped in toward the ball). The player hits closed when there is time to step in, and open
+when it has to run wide or the ball is there too soon. A clip with the stance *Any* plays for both.
+
+### A player's own strokes
+
+Clips captured from a real player belong into a stroke style
+(`scenes/player/resources/stroke_styles/`), which you select as **Stroke Style** in the player's data
+(`scenes/player/resources/data/`). Its clips replace the model's clips of the same stroke type and stance;
+all other strokes stay the model's, which are Djokovic's. Sinner and Zverev have their own clips for every stroke.
+
 ### A slot in the animation tree
 
 Add the animation to both stroke selections (the *LowSelect* and *HighSelect* nodes) in
@@ -71,8 +82,9 @@ Tips:
 
 ## Motion-captured footwork
 
-Walk, run, shuffle, crossover and backpedal are captured from match footage and built by
-`tools/blender/build_footwork_animations.py` in the `pelota-files` repository. To add or replace one:
+The shuffle and the crossover are captured from match footage; walk, jog, run and backpedal are built from the
+joint angles measured in gait labs (`gait_curves.py`). `tools/blender/build_footwork_animations.py` in the
+`pelota-files` repository builds them all. To add or replace one:
 
 {{% steps %}}
 

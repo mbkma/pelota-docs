@@ -107,6 +107,10 @@ than wide, a few into the net. Its serves aim at the T, the body or wide, a firs
 the lines (the more precise the server, the closer; about a third are faults), a second serve
 with more margin (about 7% are faults).
 
+Shots that miss only just miss, as in real tennis (`scenes/player/miss_margin.gd`): a ball that would
+land far out lands closer to the line instead, rarely more than half a meter beyond it. Almost half of
+the misses clip the net rather than land out.
+
 ## Compared with real tennis
 
 The ball physics and the AI are tuned to Hawk-Eye tracking of the men's singles at the

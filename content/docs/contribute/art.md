@@ -172,6 +172,22 @@ which gives each player their name clip. A name said wrong can be respelled ther
 sounds like the stadium's speakers through the effects on the **Umpire** audio bus: a
 loudspeaker's frequency range and a quiet, open-air reverb.
 
+## The TV commentary
+
+Two commentators talk about the match: one calls it, the other is a former player beside him. What
+they say is in `pelota-files/sounds/commentary/commentary.txt`: remarks on what happens in the
+match, and stories about the tournament and the players, which they tell during
+the warm-up, after games and in set breaks. To add a line or a story, write it there and run `make_commentary.py` next to it (see
+`pelota-files/README.md`): it speaks the new lines with
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), a text to speech model, into
+`assets/sounds/commentary/` and writes the library `scenes/match/commentary/commentary_library.tres`.
+Stories are about real people, so check your facts. How often the commentators speak and tell
+stories is set in the inspector of `scenes/match/commentary/commentary.tscn`; their voices play on
+the **Commentary** audio bus.
+
+The TV graphic about a player in the warm-up shows the **Fact** of the player's resource in
+`scenes/player/resources/data/`: one or two short sentences. Leave it empty for no fact.
+
 ## Adding a new player to the roster
 
 Every player is a data file in `scenes/player/resources/data/` with their name, country, hand,
