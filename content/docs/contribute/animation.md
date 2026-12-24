@@ -11,7 +11,7 @@ practical guide.
 
 | Kind | Examples | Requirements |
 |---|---|---|
-| **Locomotion** | walk, run, side steps, backpedal, split step | A clean, looping step cycle, recorded in place or moving forward (the import removes the travel) |
+| **Locomotion** | walk, run, side shuffle, crossover step, backpedal, split step | A clean, looping step cycle, recorded in place or moving forward (the import removes the travel) |
 | **Strokes** | forehand, backhand, slice, volleys, drop shots, serve | Starts and ends near the ready pose; one clear moment of contact |
 | **Others** | celebrations, walking between points, toweling | Start and end in the idle pose |
 
@@ -69,48 +69,32 @@ Tips:
 - **The legs may run.** While the player is moving, the legs of the running animation replace the
   stroke's, so the upper body has to work on a running player as well as on one who stands.
 
-## Motion capture and Mixamo
+## Motion-captured footwork
 
-Locomotion comes from motion-captured animations (the Mixamo locomotion pack), **retargeted**
-onto the game's rig. To add or replace one:
+Walk, run, shuffle, crossover and backpedal are captured from match footage and built by
+`tools/blender/build_footwork_animations.py` in the `pelota-files` repository. To add or replace one:
 
 {{% steps %}}
 
-### Put the file in the import folder
+### Capture the motion
 
-Copy the `.fbx` (exported *without skin*, 30 fps) into
-`assets/models/animations/mixamo/`.
+Follow *Motion capture from video* in the README of `pelota-files`. One clean step cycle is enough.
 
-### Set the import options
+### Enter it in the table
 
-In Godot's import dock, under **Skeleton → Retarget**, set the bone map to
-`scenes/player/resources/mixamo_bone_map.tres` and keep the unmapped bones' tracks. Set the
-import script to `scenes/player/rig/mixamo_locomotion_import.gd`, then reimport.
+Add the gait to `GAITS` in the script: the motion file, the times the left foot touches down at, and the
+direction it travels in. The script closes the cycle, keeps the feet still on the ground and the knees over
+the toes, and prints the cycle time and the speed.
 
-### Name the output
+### Import it
 
-Add the file to the table at the top of the import script, with the name of the game animation
-it becomes (and, for walks and runs, of the backward version it makes by playing it in reverse).
+Export the animations, and add the clip with its printed `cycle_time` and `travel_speed` to
+`scenes/player/animations/base_animations_import.tres`.
 
 ### Place it in the blend space
 
-Add the new clip to the locomotion blend space in `player_animation_tree.tres`, at the speed and
-direction it was recorded at. The import stores that speed on the clip (`travel_speed`).
+Add the new clip to both locomotion blend spaces in `player_animation_tree.tres`, at its speed and
+direction. All cycles are one second long and start as the left foot touches down, so that they blend in
+step.
 
 {{% /steps %}}
-
-The import script does the rest: it fixes the rest pose, removes the root motion, puts the
-racket in the hand and cuts one step cycle starting at the left foot's touchdown, so the new clip
-blends in sync with all the others.
-
-## Checking your work
-
-Watch your animation in a match and in training, from the TV camera and up close. Check:
-
-- **Feet:** no sliding when running at different speeds and directions.
-- **Racket:** firmly in the hand; never through the body or legs.
-- **Contact:** in slow motion, the racket really meets the ball at the hit marker. The arm reaches
-  a little for a ball the swing would miss; if it reaches a lot, the stroke's contact height or
-  timing is off.
-
-Add a short clip or a strip of screenshots to your pull request.
