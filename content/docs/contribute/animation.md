@@ -63,6 +63,10 @@ Clips captured from a real player belong into a stroke style
 (`scenes/player/resources/data/`). Its clips replace the model's clips of the same stroke type and stance;
 all other strokes stay the model's, which are Djokovic's. Sinner and Zverev have their own clips for every stroke.
 
+A serve of its own also needs a ball bounce of its own (**Serve Bounce**), which `build_player_animations.py` makes
+along with the serve: it stands on the spots the serve starts on, so that the feet do not move in between. The game puts
+the server's front foot right behind the baseline by itself.
+
 ### A slot in the animation tree
 
 Add the animation to both stroke selections (the *LowSelect* and *HighSelect* nodes) in

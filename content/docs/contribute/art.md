@@ -36,10 +36,13 @@ colors.
 | Hair, eyebrows, beard | appearance: hair color, beard color | any color |
 | Shirt, shorts, socks | kit design: a pattern and up to three colors | `assets/textures/players/kit/<garment>_<pattern>.png`, or none for plain |
 | Shoes | kit design: upper, sole and trim color | |
+| Logos | kit design: a list of logos, each with its picture, place, color and width | `assets/textures/players/kit/logos/` |
 | Headband, wristbands, cap | kit design: worn or not (a cap belongs to the body), and their color | |
 
 A pattern is a mask: where it is green the garment takes the second color, where it is blue the
-trim color, elsewhere the main color. The appearances are in
+trim color, elsewhere the main color. A **logo** is printed on one of the places `KitLogo` knows (chest,
+sleeves, back of the neck, shorts, cap, outsides of the shoes), at most four on a garment; its offset moves
+it from there. The appearances are in
 `scenes/player/resources/appearances/`; open one in Godot's inspector to see all fields. A
 player's body is set in their player data (`scenes/player/resources/data/`). The materials all
 players are drawn with are in `scenes/player/materials/`.
@@ -69,10 +72,12 @@ blender -b --python tools/blender/make_player_textures.py
 ```
 
 The first script makes the kit garments as MPFB clothes in `pelota-files/player/kit/`: the shirt,
-shorts and shoes are adopted from the asset packs (see `ADOPTED` at the top of the script), the
-socks, headband and wristbands are made from the body. The second makes the textures: skin tones,
-eye colors, the detail maps, and every garment's patterns (see `PATTERNS`; a new pattern is a few
-lines there).
+and shorts are adopted from the asset packs (see `ADOPTED` at the top of the script), the socks,
+headband and wristbands are made from the body, and the shoes are built around its feet
+(`shoe_builder.py`: sole, upper, tongue and laces). The second makes the textures: skin tones,
+eye colors, the folds, seams and stitches of the cloth, and every garment's patterns (see `PATTERNS`; a new
+pattern is a few lines there). `make_shoe_textures.py` paints the shoes, and `player/kit/make_kit_logos.py`
+draws the logos.
 
 ### Make a preset
 
@@ -117,7 +122,8 @@ with `tools/blender/export_player_assets.py` (see [Animation](../animation/)).
 ## Rackets
 
 All rackets share one model with two surfaces: the **frame** and the **strings**. A racket design
-is just two textures painted on its UV layout. Start from `head_racket.png` and
+is textures painted on its UV layout: the frame's (once more for its back side, so that the lettering on the
+face reads the right way from there) and the strings'. Start from `head_racket.png` and
 `head_strings.png` in `assets/models/racket/textures/`. Each player's appearance names their two
 racket textures; the player's racket and the spare rackets on their bench both show them.
 
