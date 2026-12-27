@@ -68,7 +68,8 @@ and follows the ball with the head.
 
 ## Arthur Ashe Stadium
 
-The match is played in a model of Arthur Ashe Stadium, the US Open's center court, with almost
+Every match is played here; at tournaments other than the US Open, the boards show the game's own
+name instead of the sponsors, and on clay and grass the court has that surface. The match is played in a model of Arthur Ashe Stadium, the US Open's center court, with almost
 23,000 seats. Like the real one, it rises in rings around the court:
 
 - the **court**, as at the US Open: blue inside the lines and green around them, with the net

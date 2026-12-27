@@ -40,14 +40,29 @@ where \(a_{\text{spin}}\) is 15 m/s² for topspin and 12 m/s² for backspin, and
 
 When the ball reaches the ground:
 
-- It keeps **60–78%** of its downward speed, going back up. A gentle impact keeps more than a
-  hard one, like a real ball.
+- It keeps **60–78%** of its downward speed on a hard court, going back up. A gentle impact keeps
+  more than a hard one, like a real ball.
 - It keeps **60%** of its forward speed (friction: a hard court grips the ball). With this the
   ball takes about as long from stroke to stroke as in Hawk-Eye tracking of the Australian Open
   (about 1.3 s), and comes up to about 1 m after the bounce.
 - **Topspin** kicks it forward and a little higher; **backspin** holds it back and keeps it low;
   **sidespin** kicks it sideways.
 - The ball keeps 60% of its spin.
+
+The surface changes this:
+
+| | Hard court | Clay | Grass |
+|---|---|---|---|
+| Downward speed kept | 60–78% | 61–79% | 55–70% |
+| Forward speed kept | 60% | 50% | 70% |
+| Topspin and sidespin | normal | jump more | jump less |
+
+So clay is slow and high and makes for long rallies, and grass is fast and low and helps the
+server. In matches between computer players a rally has about 7 shots on clay, 5 to 6 on hard
+court and 4 on grass. Players also brake less well on clay and grass (they slide), the ball leaves
+marks on clay, and the ball and the shoes sound different. The computer plays along: it stands
+further back on clay and attacks more on grass. All of it is set in the resources in
+`scenes/court/surfaces/` (`clay.tres`, `grass.tres`, `hard.tres`), which you can edit in Godot.
 
 A ball that lands very softly (slower than 0.6 m/s downward) does not bounce anymore. It rolls
 and slows down.

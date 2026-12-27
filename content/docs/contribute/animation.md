@@ -21,7 +21,7 @@ Strokes are baked on the game rig in Blender (see
 [Creating a player model](../art/#creating-a-player-model)) and exported as an **animation set**
 with `tools/blender/export_player_assets.py`. The import keeps only the bones of the game's
 skeleton profile, so a stroke plays on every player's body. Today there are forehands, backhands,
-returns, slices, volleys, drop shots and serves, most of them for low, normal and high balls; more
+slices, volleys, drop shots and serves, most of them for low, normal and high balls; more
 variety is very welcome. Each stroke needs:
 
 {{% steps %}}
@@ -91,8 +91,8 @@ Tips:
 
 ## Motion-captured footwork
 
-The shuffle and the crossover are captured from match footage; walk, jog, run and backpedal are built from the
-joint angles measured in gait labs (`gait_curves.py`). `tools/blender/build_footwork_animations.py` in the
+The shuffle and the crossover are captured from match footage; walk, jog, run and backpedal are averaged from
+several strides of the CMU motion capture database (`gait_strides.py`). `tools/blender/build_footwork_animations.py` in the
 `pelota-files` repository builds them all. To add or replace one:
 
 {{% steps %}}

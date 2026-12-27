@@ -3,44 +3,50 @@ title: Translation
 weight: 4
 ---
 
-Pelota should be playable in your language. Translation work comes in two parts: making the
-game's texts translatable, and translating them.
+Pelota speaks English, German, Spanish and French. It should also speak your language, and speak
+the ones it has well.
 
-{{< callout type="warning" >}}
-**Current state:** only the menus that come from the game template are translated (English and
-French). The game's own texts, such as menu labels, shot ratings ("PERFECT!", "OUT OF POSITION"),
-the HUD, the umpire's calls and the statistics, are not translatable yet. This is a great first
-task, for a programmer and a translator together.
+{{< callout type="info" >}}
+**Current state:** the German, Spanish and French texts have not been checked by native speakers
+who play tennis. Reading them in the game and correcting what sounds odd is a great first
+contribution. The umpire and the TV commentators speak English in every language.
 {{< /callout >}}
 
-## How translation works in Godot
+The language is that of your system, or the one picked in the options under **Interface**.
 
-Godot translates texts by **keys**. A text shown in the game is written as a key, for example
-`RATING_PERFECT`, and Godot looks the key up in a translation table for the player's language:
+## How it works
 
-| keys | en | de | fr |
-|---|---|---|---|
-| RATING_PERFECT | PERFECT! | PERFEKT! | PARFAIT ! |
-| RATING_OUT_OF_POSITION | OUT OF POSITION | FALSCH POSITIONIERT | MAL PLACÉ |
+Each language has a file in `translations/`, for example `translations/de.po`. It lists every
+English text of the game with its translation:
 
-Labels in scenes are translated automatically when their text is a key. In code, texts go
-through `tr("RATING_PERFECT")`.
+```po
+msgid "PERFECT!"
+msgstr "PERFEKT!"
+```
+
+Edit it with any text editor, or with a program for `.po` files like
+[Poedit](https://poedit.net).
 
 ## Translating
 
 {{% steps %}}
 
-### Find the table
+### Correct a language
 
-The game's translation table will live in the project (a `.csv` file like the one above, or
-`.po` files if more languages join). Check the
-[issues](https://github.com/mbkma/pelota/issues) for the current state and say which language
-you want to take on.
+Change the `msgstr` lines, never the `msgid` lines. Keep the texts short: buttons and the shot
+ratings have little room.
 
-### Add your language
+### Or add one
 
-Add a column with your language's code (`de`, `es`, `pt_BR`, …) and translate each row. Keep
-the texts short; buttons and the shot ratings have little room.
+Copy one of the files to your language's code (`it.po`, `pt_BR.po`, …) and change the language in
+its first lines. Then add the file in Godot under **Project Settings → Localization →
+Translations**, the code to `LANGUAGES` in `scripts/core/ui_settings.gd`, and its name to the
+language option in `scenes/menus/options_menu/interface/interface_options_menu.tscn`.
+
+### Leave the placeholders
+
+`%s`, `%d` and words in braces like `{action}` are filled in by the game. A translation needs
+the same ones in the same order.
 
 ### Know the tennis words
 
@@ -50,15 +56,25 @@ say so in your pull request.
 
 ### Check it in the game
 
-Godot imports the table and the language shows up in the options menu. Look at every screen for
-texts that do not fit or read oddly.
+Look at every screen for texts that do not fit or read oddly. The
+[tests](../testing/#automated-tests) named `translations` find missing texts, wrong placeholders
+and letters the fonts do not have.
 
 {{% /steps %}}
 
+The files also hold what the TV commentators say. The game does not show it: it is there for
+[voices](../art/) in other languages.
+
 ## Making texts translatable (programmers)
 
-- Use keys instead of literal texts for everything the player reads, and wrap texts built in code
-  in `tr()`.
-- Do not glue sentences together from pieces; word order differs between languages. Use one key
-  with placeholders: `tr("SERVE_SPEED").format({"speed": 182})`.
-- Do not edit the template's translations in `addons/`; the game gets its own table.
+- Write the English text. Labels and buttons in scenes are translated by themselves; wrap texts
+  built in code in `tr()`: `tr("Next: %s") % name`.
+- Do not glue sentences together from pieces; word order differs between languages. Use one text
+  with placeholders.
+- Then add the new texts to all languages, and fill them in:
+
+```bash
+godot --headless --path . res://scenes/tools/translations/update_translations.tscn
+```
+
+- Do not edit the template's translations in `addons/`; its texts are in the game's own files.

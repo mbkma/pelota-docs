@@ -34,7 +34,8 @@ The first start takes a while because Godot imports all models and textures.
 **Match**
 : Pick your player and your opponent, then play a full match on the stadium court. Each side
   can be played by the computer, the keyboard or a gamepad. So you can watch two computer
-  players, play against the computer, or play against a friend. The match is saved after
+  players, play against the computer, or play against a friend. Pick hard court, clay or grass:
+  the ball bounces differently on each. The match is saved after
   every point: quit any time and pick it up again with **Continue Match** in the main menu,
   from the point you were playing. Starting a new match replaces the saved one.
 
@@ -43,6 +44,10 @@ The first start takes a while because Godot imports all models and textures.
   rounds from the first round to the final, against the players the draw brings. The other
   matches are simulated, so the favorites usually go far, but upsets happen. See
   [US Open](tournament/).
+
+**Season**
+: A year on the tour: twelve tournaments on hard court, clay and grass, with ranking points, form
+  and a rival. See [Season](season/).
 
 **Training**
 : You alone on court with a ball machine on the far baseline. Move around freely and ask for a

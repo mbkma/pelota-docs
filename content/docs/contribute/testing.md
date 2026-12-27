@@ -38,3 +38,24 @@ to tell a bug from a design choice.
 
 When someone opens a pull request that changes how the game plays, trying it out and writing what
 you noticed is a real contribution, even without reading the code.
+
+## Automated tests
+
+The game tests itself: scoring, the ball's flight and bounce, saved matches, surfaces, seasons,
+translations and whole matches between two computer players. Run all tests from the `pelota`
+folder (a few minutes; a match takes most of it):
+
+```bash
+godot --headless --audio-driver Dummy --fixed-fps 60 --path . res://tests/test_runner.tscn
+```
+
+Or only some, by the name of a suite or of a single test:
+
+```bash
+godot --headless --audio-driver Dummy --fixed-fps 60 --path . res://tests/test_runner.tscn -- score match.full_match
+```
+
+A suite is a script in `tests/suites/` that extends `TestSuite`: every method whose name begins
+with `test_` is a test and checks something with `check()`, `check_equal()` or `check_near()`. A
+test also fails when a script reports an error. Tests keep their saved games apart from yours.
+GitHub runs all tests for every pull request that changes the game.
