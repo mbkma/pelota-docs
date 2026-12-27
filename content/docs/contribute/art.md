@@ -131,7 +131,8 @@ racket textures; the player's racket and the spare rackets on their bench both s
 
 The crowd models are Blender files in pelota-files. When you change
 one, export it into the game's `assets/models/` folder (keeping the file name), bake the crowd
-again (`scenes/environments/crowd/baker/crowd_baker.gd`, see the top of the file; a new person
+again (`scenes/environments/crowd/baker/crowd_baker.gd`, see the top of the file), then make its levels of detail and seat it
+(`crowd_refiner.gd` next to it, with `make_crowd_levels.py` of pelota-files; a new person
 also goes into `scenes/environments/crowd/spectators.tres`) and check it in the match scene: the TV camera view and a walk around the court with the free camera (press
 <kbd>1</kbd> during a match to cycle cameras).
 

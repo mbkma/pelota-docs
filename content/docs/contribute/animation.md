@@ -67,6 +67,11 @@ A serve of its own also needs a ball bounce of its own (**Serve Bounce**), which
 along with the serve: it stands on the spots the serve starts on, so that the feet do not move in between. The game puts
 the server's front foot right behind the baseline by itself.
 
+A player can hit the same stroke in several ways. Give each clip of the second way the **Version** 1, of the third
+one 2: the player picks one of them for every ball that comes, and never mixes two. A stroke with a single version is
+always that one. The further versions of the serve have their ball bounces in **Version Bounces**. The top ten all have
+at least two forehands, backhands and serves.
+
 ### A slot in the animation tree
 
 Add the animation to both stroke selections (the *LowSelect* and *HighSelect* nodes) in

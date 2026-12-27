@@ -23,6 +23,13 @@ measured from the same frame, so the TV picture lines up with the real one:
 
 Press <kbd>1</kbd> during a match to cycle through the other cameras.
 
+## The court level rail
+
+"Court Level Rail" in the camera options is a low camera behind the player that rolls left and right
+on a rail. It always looks straight down the court: instead of turning it follows the player
+sideways, about two thirds of the way and a little late, with a top speed like a real dolly's. There
+is one behind each baseline (`cameras/rail_camera.gd`), so it also works in split screen.
+
 ## The score panel
 
 The score panel in the bottom left is the one of the US Open 2025 broadcast: a row per player
@@ -52,7 +59,7 @@ green to purple as you look at it from the side.
 ## Benches and the umpire chair
 
 Each player's bench is a white chair and a navy box on a mat, next to the umpire chair, with
-towels, evian bottles and a racket bag; the spare rackets on it are the racket the player plays
+towels, evian bottles, a cooler, a bin and a racket bag; the spare rackets on it are the racket the player plays
 with, and the bag is of its brand. The umpire sits
 high on a navy chair with Polo and Chubb panels, a small desk with a microphone and a sunshade,
 and follows the ball with the head.
@@ -74,7 +81,7 @@ The match is played in a model of Arthur Ashe Stadium, the US Open's center cour
   courtside seats begin right behind the board; on the right a pit runs at court level, where
   the photographers sit with their long lenses along the whole court and the TV cameras stand
   next to the net;
-- the **lower bowl**: a first tier, a cross aisle, and a second tier behind a terracotta wall,
+- the **lower bowl**: a first tier, a cross aisle, and a second tier behind a blue wall,
   with the TV camera platforms behind both baselines;
 - two rings of **suites** with glass fronts and small balconies under blue fascias with the
   sponsors' logos and a glowing LED ribbon;
@@ -92,7 +99,9 @@ from the field wall, so they follow the bowl as it widens.
 Every seat can hold a spectator: the crowd fills the stadium's seats, about nine in ten of them,
 with spectators of nine different people in many clothes colors. Each section of seats is one
 block, drawn with one draw call per person model, and far blocks automatically use simpler
-models. Most spectators follow the ball with their heads, turning them as far as a neck can;
+models: each person has six levels of detail, from about 13,000 triangles down to 600, and the
+graphics quality decides how early the simpler ones are used. Some wear a cap. Everybody sits with
+their back at the seat's back and their feet on the floor. Most spectators follow the ball with their heads, turning them as far as a neck can;
 between points they look at the court. Everybody cheers after a point: louder for long rallies
 and big points.
 
