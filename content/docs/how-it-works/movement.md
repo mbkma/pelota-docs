@@ -45,11 +45,12 @@ When the opponent hits, the controller looks at the ball's predicted flight and 
 meet it (see [Hitting the ball](../hitting/#early-or-late-the-contact-window)). From there it
 knows where the player must stand, so that the stroke's contact point lands on the ball. For
 every possible meeting point it checks whether the player gets there **and is set** 0.25 s
-before the ball arrives (0.2 s for a volley). If not, it picks the closest point that works, or
+before the ball arrives (0.1 s for a volley). If not, it picks the closest point that works, or
 if none does, the one where the player is least late.
 
 A human player then has to do most of the running themselves: once the shot button is pressed,
-the automatic movement only jogs at 75% speed.
+the automatic movement only jogs at 75% speed. In the net zone it runs at full speed. A player who
+is late does not brake at the ball but runs through it.
 
 {{< callout type="info" >}}
 **In the code:** `scenes/player/movement_controller.gd` (speed by direction, acceleration,

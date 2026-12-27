@@ -61,18 +61,27 @@ contact it looks at you again** and re-aims. Running to one side too early can b
 ## Volleys and the net
 
 The AI volleys when it plays at the net, or when your ball comes into the **net zone** (within
-6 m of the net) out of the air and it can step in and be set in time. It does not volley balls
-higher than 2.3 m; those it lets bounce.
+7.5 m of the net) out of the air and it can step in. If it cannot be set in time, it still plays the
+ball at a stretch when it is at most 0.25 s late. At the net it reacts after 0.16 s instead of
+0.28 s.
 
-It **follows its own shot to the net** only when all of these hold:
+It **goes to the net**:
 
-- it attacked from **at least 1.5 m inside the baseline** (after a short ball),
-- the ball was met cleanly and lands deep or wide, and is fast or leaves you stretched,
-- it can reach the **service line before you hit your reply**, so it can volley from there
-  instead of being passed in the middle of the court,
-- and it decides to (15% to 55% of the time, by its *net play* skill).
+- after every groundstroke played from **within 8.2 m of the net** (around the service line), and
+  less and less often up to 10.2 m;
+- behind a good attack from at least 1.5 m inside the baseline, met cleanly, deep or wide, that lets
+  it reach the service line before you hit your reply: 25% to 85% of the time, by its *net play*
+  skill;
+- behind up to 14% of its first serves, by the same skill.
 
 If it then has to play a groundstroke anyway (say, you lob it), it gives up the net.
+
+## Drop shots
+
+The AI plays a drop shot only with you deep behind the baseline, and when it gets to the ball
+comfortably. The chance grows from the baseline (6%) to 8 m from the net (45%), times the *drop
+shots* value of its play style: 1 for Bublik, 0.9 for Alcaraz, 0.08 for Rublev. Touch (slice and
+topspin skill) decides how close to the net it lands and how often it ends in the net.
 
 ## Recovering
 
@@ -96,6 +105,7 @@ Each player has a **play style**:
 | *Topspin* | How much topspin it uses (more margin over the net) |
 | *Court position* | How deep it stays: inside, on, or well behind the baseline |
 | *Consistency* | How tightly its shots group around the target |
+| *Drop shots* | How often it plays drop shots |
 | *Preferred pattern* | A favorite tactic, which makes players recognizable |
 
 …and the same **stats** as any player (see [Stamina and player stats](../stamina-and-stats/)).

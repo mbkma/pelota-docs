@@ -59,12 +59,12 @@ The **AI** has no button to time. Its precision comes from its stats and play st
 Every stroke animation has a **contact point**: where the racket meets the ball in that swing.
 The closer the real ball passes to it, the cleaner the hit.
 
-Around contact the racket hand reaches out of the swing toward the ball, by up to 45 cm. The ball
+Around contact the racket hand reaches out of the swing toward the ball, by up to 70 cm. The ball
 is only hit if it then passes the strings: within 15 cm of the racket's sweet spot (plus the
-ball's radius). So a ball more than about 63 cm from the swing's contact point is out of reach and
-missed.
+ball's radius). So a ball more than about 88 cm from the swing's contact point is out of reach. A
+player that cannot get there does not swing at it.
 
-{{< fig src="images/plots/positioning.svg" caption="Within 15 cm of the contact point the hit is perfect; beyond the racket's reach (about 63 cm) the ball is missed." width="560px" >}}
+{{< fig src="images/plots/positioning.svg" caption="Within 15 cm of the contact point the hit is perfect; from 63 cm on it is the worst, a ball just reached at a stretch." width="560px" >}}
 
 A ball met off the sweet spot loses **control**. Less control means less of the attacking pace,
 a shorter, narrower and flatter ball (down to 55% of the planned depth, 75% of the planned
