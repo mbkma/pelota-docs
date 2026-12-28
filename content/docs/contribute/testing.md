@@ -58,4 +58,6 @@ godot --headless --audio-driver Dummy --fixed-fps 60 --path . res://tests/test_r
 A suite is a script in `tests/suites/` that extends `TestSuite`: every method whose name begins
 with `test_` is a test and checks something with `check()`, `check_equal()` or `check_near()`. A
 test also fails when a script reports an error. Tests keep their saved games apart from yours.
-GitHub runs all tests for every pull request that changes the game.
+For every pull request that changes the game, GitHub only runs the quick tests, with one short match
+and one season. The long ones, whole matches and seasons, are up to you: run all tests before you
+commit.
