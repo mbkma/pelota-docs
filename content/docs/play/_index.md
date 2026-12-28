@@ -34,16 +34,16 @@ The first start takes a while because Godot imports all models and textures.
 **Match**
 : Pick your player and your opponent, then play a full match on the stadium court. Each side
   can be played by the computer, the keyboard or a gamepad. So you can watch two computer
-  players, play against the computer, or play against a friend. Pick hard court, clay or grass:
+  players, play against the computer, or play against a friend. Pick one of the four Grand Slam stadiums, on hard court, clay or grass:
   the ball bounces differently on each. The match is saved after
   every point: quit any time and pick it up again with **Continue Match** in the main menu,
   from the point you were playing. Starting a new match replaces the saved one.
 
-**US Open**
-: Play the men's singles of the US Open as one of the 128 best ranked ATP players: seven
+**Grand Slam Tournament**
+: Play the men's singles of the Australian Open, Roland-Garros, Wimbledon or the US Open as one of the 128 best ranked ATP players: seven
   rounds from the first round to the final, against the players the draw brings. The other
   matches are simulated, so the favorites usually go far, but upsets happen. See
-  [US Open](tournament/).
+  [Grand Slams](tournament/).
 
 **Season**
 : A year on the tour: twelve tournaments on hard court, clay and grass, with ranking points, form
@@ -61,7 +61,7 @@ The first start takes a while because Godot imports all models and textures.
 
 Pelota plays real tennis rules: points go 15, 30, 40 and game; at 40–40 (deuce) you need two
 points in a row. Six games win a set, but you need two games more than your opponent; at 6–6 a
-tiebreak to 7 points decides. A match is best of three sets (in the US Open you can choose
+tiebreak to 7 points decides. A match is best of three sets (at a Grand Slam you can choose
 best of five, as the men play it).
 
 A serve must land in the service box diagonally across; if it misses you get a second serve,
@@ -70,5 +70,5 @@ and if that misses too it is a double fault and the point goes to your opponent.
 {{< cards >}}
   {{< card link="controls" title="Controls" icon="cursor-click" >}}
   {{< card link="hitting-well" title="Hitting well" icon="sparkles" >}}
-  {{< card link="tournament" title="US Open" icon="trophy" >}}
+  {{< card link="tournament" title="Grand Slams" icon="trophy" >}}
 {{< /cards >}}

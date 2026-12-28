@@ -146,6 +146,16 @@ next to it. The court with its net (`scenes/court/court_model_builder.gd`), the 
 (`scenes/environments/us_open/cameras/broadcast_camera_builder.gd`) are built from code the
 same way.
 
+The **other Grand Slam stadiums** are in `scenes/environments/venues/`, a folder each with a builder
+(run it like Arthur Ashe's; `venue_builder.gd` has what they share), materials, meshes and the
+baked light, and a `Venue` resource (`wimbledon.tres`...) that holds everything that belongs to the
+place: surface, stadium, boards, paint, and the colors of the props, the score panel and the video
+boards. Edit it in the inspector. Their boards are drawn by `pelota-files/logos/make_tour_logos.py`.
+To add a stadium, add a folder, a builder and a resource, and list the resource in `venue.gd`.
+After a change to a stadium's meshes, bake its light again: put its `stadium.tscn` in the place of
+`ArthurAshe` in a copy of `scenes/environments/us_open/stadium.tscn`, name the node `Venue`, and
+bake the `LightmapGI` once by day and once by night into the stadium's `light/` folder.
+
 The **props at court level** are scenes placed by hand in
 `scenes/environments/us_open/stadium.tscn`, under `Courtside`: the benches (mat, box, chair),
 towels, water bottles, tennis bags (pick the brand in the inspector) and the spare rackets, and

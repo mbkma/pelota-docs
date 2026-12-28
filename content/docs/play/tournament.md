@@ -1,11 +1,13 @@
 ---
-title: US Open
+title: Grand Slams
 weight: 3
 ---
 
-In the **US Open** you play the men's singles of a Grand Slam: 128 players, seven rounds, one
-champion. Choose **US Open** in the main menu, pick your player and your controller (move it to
-the left and confirm), and start.
+In a **Grand Slam Tournament** you play the men's singles of the **Australian Open**,
+**Roland-Garros**, **Wimbledon** or the **US Open**: 128 players, seven rounds, one champion, on the
+tournament's own surface and in its own stadium. Choose **Grand Slam Tournament** under **Modes** in
+the main menu, pick the tournament, your player and your controller (move it to the left and
+confirm), and start.
 
 ## The field and the draw
 
@@ -30,8 +32,8 @@ matches already played. Your name is in your color, winners are highlighted.
   champion.
 
 The tournament is saved after every round, and your match in it after every point, so you can
-stop any time and pick it up again with **Continue US Open** in the main menu: a match you
-started continues from the point you were playing. Starting a new US Open replaces the saved
+stop any time and pick it up again with **Continue** and the tournament's name under **Modes**: a match you
+started continues from the point you were playing. Starting a new tournament replaces the saved
 one.
 
 ## How the other matches are decided

@@ -12,13 +12,13 @@ the middle of a match.
 
 | | Tournaments | Draw | Points for the title |
 |---|---|---|---|
-| **Grand Slam** | Melbourne, Paris, London, US Open | 128 players | 2000 |
+| **Grand Slam** | Australian Open, Roland-Garros, Wimbledon, US Open | 128 players | 2000 |
 | **Masters** | Miami, Madrid, Toronto, Shanghai | 64 players | 1000 |
 | **Cup** | Buenos Aires, Barcelona, Berlin | 32 players | 500 |
 | **Season Finals** | November | the best 8 of the season | 1500 |
 
-Play a tournament, or simulate it. All tournaments are played in the same stadium, with
-its own colors for clay and grass.
+Play a tournament, or simulate it. Each Grand Slam has its own stadium; the
+other tournaments are guests in the one with their surface.
 
 ## Ranking, form and rival
 

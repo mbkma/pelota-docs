@@ -68,9 +68,10 @@ and follows the ball with the head.
 
 ## Arthur Ashe Stadium
 
-Every match is played here; at tournaments other than the US Open, the boards show the game's own
-name instead of the sponsors, and on clay and grass the court has that surface. The match is played in a model of Arthur Ashe Stadium, the US Open's center court, with almost
-23,000 seats. Like the real one, it rises in rings around the court:
+The US Open and the other tournaments on hard court are played in a model of Arthur Ashe Stadium,
+the US Open's center court, with almost 23,000 seats. At tournaments other than the US Open its
+boards show the game's own name instead of the sponsors. Like the real one, it rises in rings
+around the court:
 
 - the **court**, as at the US Open: blue inside the lines and green around them, with the net
   a singles net between posts inside the doubles alleys (no singles sticks), Cadillac crests
@@ -95,6 +96,36 @@ Everything follows one shape: the court's rectangle with rounded corners, each c
 four straight facets. Rows, aisles, fascias and the roof are all placed by how far out they are
 from the field wall, so they follow the bowl as it widens.
 
+## The other Grand Slam stadiums
+
+Wimbledon, Roland-Garros and the Australian Open have a stadium each, with its own court, colors,
+light, crowd seating, score panel and video boards. They follow the character of the real center
+courts, but are not measured models of them, and their boards show the tournament's name in plain
+letters with an emblem of the game's own instead of the official logos and sponsors:
+
+- **Centre Court**, Wimbledon: grass, dark green walls and seats, and a roof that covers the
+  stands and leaves the court open; about 15,800 seats;
+- **Court Philippe-Chatrier**, Roland-Garros: clay, a rectangular concrete bowl open to the sky,
+  with timber slats outside and the roof's wings parked behind one end; about 18,000 seats;
+- **Rod Laver Arena**, Australian Open: a blue hard court with a blue surround, under a
+  roof whose two halves are slid open; about 18,400 seats.
+
+The other tournaments on clay are played on Court Philippe-Chatrier and the one on grass on Centre
+Court, with the game's own boards.
+
+## Clay, grass and what they leave behind
+
+Both surfaces are lit from scanned relief textures: clay has grains, the grooves of the drag net
+and drifts of loose sand; the lawn has mowing stripes, blades that stand up near the camera, and
+gets worn along the baselines as the match goes on. Balls, sliding shoes and steps leave marks
+pressed into the clay until the court is swept between the sets; on grass only the shoes do, and
+fainter. On
+clay, bounces and slides throw up dust.
+
+Players start to sweat after the first minute of the match. After two or three games it shows on
+the skin and as dark patches on the shirt; on clay and grass the shoes, socks, legs and clothes get
+dirty as well. In long matches both go on slowly.
+
 ## The crowd
 
 Every seat can hold a spectator: the crowd fills the stadium's seats, about nine in ten of them,
@@ -108,7 +139,9 @@ and big points.
 
 {{< callout type="info" >}}
 **In the code:** `scenes/environments/us_open/` (stadium, `arthur_ashe/arthur_ashe_builder.gd`
-builds the stadium, cameras: `cameras/tv_camera.gd`,
-`cameras/broadcast_camera.tscn`, `cameras/lens_glass.gdshader`), `scenes/environments/crowd/`
+builds the stadium; cameras: `cameras/tv_camera.gd`,
+`cameras/broadcast_camera.tscn`, `cameras/lens_glass.gdshader`), `scenes/environments/venues/`
+(the other stadiums and what belongs to each, see `venue.gd`), `scenes/court/surfaces/` (surfaces,
+marks, dust and blades), `scenes/player/exertion.gdshaderinc` (sweat and dirt), `scenes/environments/crowd/`
 (crowd; heads turned in `crowd.gdshader`), `scenes/match/umpire/` (umpire and chair).
 {{< /callout >}}
