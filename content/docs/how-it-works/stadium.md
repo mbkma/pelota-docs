@@ -110,8 +110,23 @@ letters with an emblem of the game's own instead of the official logos and spons
 - **Rod Laver Arena**, Australian Open: a blue hard court with a blue surround, under a
   roof whose two halves are slid open; about 18,400 seats.
 
-The other tournaments on clay are played on Court Philippe-Chatrier and the one on grass on Centre
-Court, with the game's own boards.
+The **smaller tournaments** share five stadiums, each painted in the colors of the tournament: seats,
+walls, trim, canvas, hard court, score panel and boards, with made-up sponsors.
+
+| | Seats | Played there |
+|---|---|---|
+| **Club** | 800 | Challengers: a few rows along the sides, tents, a club house and the other courts next door |
+| **Town** | 3,800 | Trophies: a bowl on scaffolding with pennants and a canvas roof, among the houses of the town |
+| **Ring** | 8,400 | Cups: two tiers and a narrow roof, in a park |
+| **Arena** | 13,100 | Masters: three tiers with a ring of boxes and a wide roof |
+| **Hall** | 9,900 | Indoor tournaments and the Season Finals: always under the lamps |
+
+The smaller the tournament, the more seats stay empty: at a Challenger nearly half of them. Fewer
+photographers and TV cameras come as well: one camera beside the court of a Challenger, three at a
+big tournament.
+
+You train on a **training ground**: a row of fenced courts among trees, on hard court, clay or
+grass, without an audience or TV.
 
 ## Clay, grass and what they leave behind
 

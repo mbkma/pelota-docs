@@ -152,6 +152,15 @@ baked light, and a `Venue` resource (`wimbledon.tres`...) that holds everything 
 place: surface, stadium, boards, paint, and the colors of the props, the score panel and the video
 boards. Edit it in the inspector. Their boards are drawn by `pelota-files/logos/make_tour_logos.py`.
 To add a stadium, add a folder, a builder and a resource, and list the resource in `venue.gd`.
+
+The **smaller tournaments** have a `Venue` each in `venues/tour/`, which share the stadiums in
+`club/`, `town/`, `ring/`, `arena/` and `hall/`. Give a tournament another look in the inspector: seat,
+wall, trim and canvas color, the colors of a hard court, and how full it is. For another stadium,
+change its paths and the place of the floodlights. What stands around them (trees, houses, tents,
+fences) is built by `venue_scenery.gd` from the materials in `venues/scenery/`, whose textures
+`pelota-files/logos/make_scenery_textures.py` draws. The training ground is in `practice/`, with a
+`Venue` per surface.
+
 After a change to a stadium's meshes, bake its light again: put its `stadium.tscn` in the place of
 `ArthurAshe` in a copy of `scenes/environments/us_open/stadium.tscn`, name the node `Venue`, and
 bake the `LightmapGI` once by day and once by night into the stadium's `light/` folder.

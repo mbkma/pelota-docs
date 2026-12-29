@@ -41,7 +41,7 @@ you noticed is a real contribution, even without reading the code.
 
 ## Automated tests
 
-The game tests itself: scoring, the ball's flight and bounce, saved matches, surfaces, seasons,
+The game tests itself: scoring, the ball's flight and bounce, saved matches, surfaces, the career,
 translations and whole matches between two computer players. Run all tests from the `pelota`
 folder (a few minutes; a match takes most of it):
 

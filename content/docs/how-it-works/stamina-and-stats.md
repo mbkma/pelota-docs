@@ -34,6 +34,11 @@ consistency + 20% timing + 10% composure, and every shot's landing precision bui
 **Recovering:** standing still recovers 3.5 to 9 units per second (by the stamina rating, more
 with good *focus*), a bit faster when the player is still quite fresh, and faster with confidence.
 
+**Over a match:** less and less of it comes back. Everything a player spends lowers the most they can
+recover to between the points, slowly: after three long sets an average player has about 80% left, one
+with little endurance less, and nobody falls below about a third. In a career, a player who
+comes on court with low **energy** starts there: with none, at 55%.
+
 **When tired:**
 
 | | Fresh | Exhausted |
@@ -44,7 +49,15 @@ with good *focus*), a bit faster when the player is still quite fresh, and faste
 | Serve accuracy | 100% | 78% |
 | Timing | 100% | 85% |
 
-The AI also plays more safely when it is low on stamina (below 32%).
+A tired player also does its split step later, and the AI reacts later. The AI plays more safely when it
+is low on stamina (below 32%).
+
+## Skills you can feel
+
+For a human player, the pace of forehand, backhand, slice, volley and serve counts the difference to an
+average professional (rating 78) more than twice: six points of forehand are about 5 km/h more in a
+full stroke. The better side is also the more precise one. In a career, point at a skill to see what
+it means in km/h, and how much of it is new this season.
 
 ## Where players are defined
 
@@ -59,6 +72,7 @@ three parts:
 {{< callout type="info" >}}
 **In the code:** `scenes/player/player_stats_profile.gd` (ratings and how they combine),
 `scenes/player/player_runtime_stats.gd` (stats during the match, with pressure and confidence),
-`scenes/player/player.gd` (stamina use and recovery), the roster in
+`scenes/player/player_stamina.gd` (stamina use and recovery),
+`scenes/player/controllers/human_strokes.gd` (pace by skill), the roster in
 `scenes/player/resources/data/`.
 {{< /callout >}}

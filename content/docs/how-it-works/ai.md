@@ -109,6 +109,20 @@ Each player has a **play style**:
 | *Preferred pattern* | A favorite tactic, which makes players recognizable |
 
 …and the same **stats** as any player (see [Stamina and player stats](../stamina-and-stats/)).
+
+On top of that, every player has two or three **patterns** and one or two **weak spots**, which the
+**scouting report** tells you before the match:
+
+- A *pattern* is something the player does again and again: serve wide, follow the serve to the net,
+  attack with the forehand, pin you to your backhand, slice, play drop shots... It makes that choice
+  a good deal more likely, not certain.
+- In its *weak spot* (high balls to the backhand, on the run, at the net, in long rallies, on big
+  points...) the player's shots scatter more and lose some pace.
+
+They follow from the player's ratings and play style; for some well-known players they are set by hand
+in their play style. The report has a tip for each, and in the pause menu (**Scouting**) you also see
+what the match has shown so far: where your opponent serves, hits and misses.
+
 Its shots miss their target by a random, normally distributed amount: most land close to the
 target, a few far off. The spread is larger for a less precise player, for an attacking shot and
 for a hard ball (fast, deep, or one it barely gets to), and smaller for a safe shot. It is tuned
@@ -147,5 +161,7 @@ Australian Open. In AI-against-AI matches:
 commit, net approach, recovery), `scenes/player/ai/ai_point_context.gd` (chance, out of
 position), `scenes/player/ai/shot_planner.gd` (intent and direction),
 `scenes/player/ai/shot_executor.gd` (building the stroke),
-`scenes/player/resources/ai_play_style.gd` (play styles).
+`scenes/player/resources/ai_play_style.gd` (play styles),
+`scenes/player/ai/scouting/` (patterns, weak spots and the report), `scenes/match/match_scout.gd`
+(what the match has shown), `scenes/ui/scouting/` (the scouting card).
 {{< /callout >}}

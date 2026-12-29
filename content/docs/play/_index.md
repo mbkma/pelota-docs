@@ -34,7 +34,7 @@ The first start takes a while because Godot imports all models and textures.
 **Match**
 : Pick your player and your opponent, then play a full match on the stadium court. Each side
   can be played by the computer, the keyboard or a gamepad. So you can watch two computer
-  players, play against the computer, or play against a friend. Pick one of the four Grand Slam stadiums, on hard court, clay or grass:
+  players, play against the computer, or play against a friend. Pick one of the four Grand Slam stadiums or a smaller tournament, on hard court, clay or grass:
   the ball bounces differently on each. The match is saved after
   every point: quit any time and pick it up again with **Continue Match** in the main menu,
   from the point you were playing. Starting a new match replaces the saved one.
@@ -45,12 +45,12 @@ The first start takes a while because Godot imports all models and textures.
   matches are simulated, so the favorites usually go far, but upsets happen. See
   [Grand Slams](tournament/).
 
-**Season**
-: A year on the tour: twelve tournaments on hard court, clay and grass, with ranking points, form
-  and a rival. See [Season](season/).
+**Career**
+: Life on the tour, week by week: choose your tournaments, train your skills, hire a team, look
+  after your health and money, and climb the world ranking. See [Career](season/).
 
 **Training**
-: You alone on court with a ball machine on the far baseline. Move around freely and ask for a
+: You alone on a training court with a ball machine on the far baseline, on hard court, clay or grass. Move around freely and ask for a
   ball whenever you are ready (<kbd>E</kbd> or the right trigger). After each of your shots the
   screen shows whether it landed **IN** or **OUT** (or went into the **NET**) and how fast it was.
   This is the best place to learn the timing.
