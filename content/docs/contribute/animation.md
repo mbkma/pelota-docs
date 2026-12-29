@@ -79,6 +79,19 @@ Add the animation to both stroke selections (the *LowSelect* and *HighSelect* no
 
 {{% /steps %}}
 
+## Looking at the animations
+
+Run `scenes/tools/animation_viewer/animation_viewer.tscn` on its own (F6 in the editor). The list has the
+general animations first, then those of each player, by kind of stroke. A new clip shows up by itself: it belongs
+to a player if its name begins with the name of the player's file (`sinner_forehand`), and to a kind by the rest of
+its name. The kinds are the **Categories** of `animation_browser.tscn`.
+
+- **Search** (Ctrl+F) for any words of the animation, the player or the kind, such as "sinner forehand low". A
+  player without clips of its own finds those it swings in matches.
+- **Page Up / Page Down** go to the same stroke of another player, to compare them.
+- **F** marks a favourite; the star next to the filter lists only those.
+- **Clip** shows the bare clip and lets you scrub it, **Game** plays it the way a match does.
+
 Tips:
 
 - **Real timing matters.** A pro forehand takes about 0.15 to 0.25 s from the start of the forward
@@ -91,15 +104,16 @@ Tips:
 
 ## Motion-captured footwork
 
-The shuffle and the crossover are captured from match footage; walk, jog, run and backpedal are averaged from
-several strides of the CMU motion capture database (`gait_strides.py`). `tools/blender/build_footwork_animations.py` in the
+The shuffle, the sideways run (`crossover`), the walk, the jog and the run are loops from Mixamo, the backpedals
+strides of the CMU motion capture database (`gait_strides.py`). `tools/blender/build_footwork_animations.py` in the
 `pelota-files` repository builds them all. To add or replace one:
 
 {{% steps %}}
 
 ### Capture the motion
 
-Follow *Motion capture from video* in the README of `pelota-files`. One clean step cycle is enough.
+Follow *Motion capture from video* in the README of `pelota-files`; one clean step cycle is enough. Or download a loop
+from Mixamo (FBX, 30 fps, not "In Place") and convert it with `tools/blender/mixamo_to_npz.py`.
 
 ### Enter it in the table
 
@@ -110,12 +124,15 @@ the toes, and prints the cycle time and the speed.
 ### Import it
 
 Export the animations, and add the clip with its printed `cycle_time` and `travel_speed` to
-`scenes/player/animations/base_animations_import.tres`.
+`scenes/player/animations/between_points_import.tres`. Its markers `left_down`, `left_up`, `right_down` and
+`right_up` (seconds of the one second long cycle) say when each foot comes down and leaves the ground; the game
+keeps the foot in place in between.
 
 ### Place it in the blend space
 
 Add the new clip to both locomotion blend spaces in `player_animation_tree.tres`, at its speed and
-direction. All cycles are one second long and start as the left foot touches down, so that they blend in
-step.
+direction, and to the gaits of its direction in `player_animator.gd`. The speeds at which one gait changes into
+the next are in `gait_clock.gd`. All cycles are one second long and start as the left foot touches down, so that
+they blend in step.
 
 {{% /steps %}}

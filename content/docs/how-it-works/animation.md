@@ -48,11 +48,11 @@ these animations then fixes what retargeting alone cannot:
 
 ### Blending the running
 
-The blend space places each running animation at the speed and direction it was recorded at.
-The game feeds in the player's actual velocity, and the animations around that point are mixed.
-Below walking speed, the standing (idle) animation fades in.
-
-{{< fig src="images/plots/blend_space.svg" caption="The eight locomotion clips, placed by their real speed. Running diagonally forward right mixes the forward run and the sideways run." width="520px" >}}
+The blend space places each running animation at the speed and direction it was recorded at. Side
+steps and running look too different to be mixed: halfway between them, neither can be seen. So the
+player always moves in one clean **gait**: ahead (walk, jog, run), to a side (shuffle, and faster a
+sideways run) or backward. When it goes diagonally, the legs turn until the direction fits the
+nearest gait, and the feet step the small rest of the angle.
 
 ### Keeping the feet in step
 
@@ -63,11 +63,21 @@ foot touches down**. Played together in sync, all clips always agree on which fo
 
 {{< fig src="images/plots/gait_cycle.svg" caption="The walk took 1.03 s and the run 0.70 s per step cycle. Both are stored as 1 s cycles starting at the left foot's touchdown." >}}
 
-How fast the cycle plays (the **cadence**) follows the running speed: between the walk's and the
-run's own step rate, and beyond the run a little faster still. Longer strides do the rest, just
-like a real runner.
+One **gait clock** runs the step cycle of all clips. It turns exactly as fast as the player covers
+ground. A player slower than the recording takes shorter steps as well as fewer, rather than fading
+into the standing pose.
 
-{{< fig src="images/plots/cadence.svg" caption="Step cycles per second by running speed." width="560px" >}}
+Players and the ball move in the fixed steps of the physics engine, 60 a second on every computer. The
+pictures come at another rate, so Godot draws them in between two steps (*physics interpolation*), which
+looks even at any frame rate. That shows them one step late; the strokes are timed to it, so that
+the racket you see meets the ball you see.
+
+### Feet that stay on the ground
+
+Markers in each clip (`left_down`, `left_up`, `right_down`, `right_up`) say when a foot is on the
+ground. While it is, the game holds it at the spot where it came down, and the leg follows; in the
+air it swings on to the next step. Only the slides before a hit, which depend on the surface, are let
+through.
 
 ## Strokes that meet the ball
 
@@ -92,7 +102,7 @@ When the ball is coming, the game predicts when it reaches the contact point. We
 swing would have to start, the player **prepares**: turns and takes the racket back to the swing
 marker, and **holds** it there while still running into position. When the ball is only as far
 away as the forward swing takes, the swing starts and reaches the hit marker with the ball, at
-its natural speed. If the ball comes faster, the preparation plays faster (up to 1.5 times) and
+its natural speed. If the ball comes faster, the preparation plays faster (up to 3 times) and
 starts later in the animation, skipping its quiet start, so the turn and the forward swing are
 always seen. Only a ball that leaves less time than the forward swing takes speeds the swing
 itself up (up to 1.8 times), and only if even that is not enough does it start part of the way
@@ -100,9 +110,23 @@ through.
 
 While the player runs during the preparation, the legs and hips keep running underneath, in
 the direction the player runs; the spine takes over the turn of the stroke's hips, so the
-shoulders stay turned as in the stroke. From the forward swing on, the stroke's own footwork
-takes over. A player who only creeps (slower than 0.4 m/s)
-does not step at all.
+shoulders stay turned as in the stroke. For the swing itself the whole body is the stroke's: over
+the last half second or so before the hit the hips turn back to where the stroke has them and the legs
+take its stance. A player at speed runs on a little longer and takes the stance as it brakes, but
+always in time for the forward swing. To slide as little as possible, a late player still brakes when it
+can stretch for the rest of the way (0.45 m), and only runs through a ball that is farther off.
+After the follow-through the legs run again.
+
+### From one movement into the next
+
+A stroke fades in over the running within about a third of a second and out again after its follow-through.
+When one stroke has to replace another at once, for example a volley the end of a groundstroke, the body does
+not jump into the new pose: it goes on **from where it is and as fast as it moves**, and eases into the new
+animation, which already plays (*inertialization*). The left hand closes around the racket and lets go of it
+gradually too. Shortly before contact all this happens faster, so the racket is always where the ball is.
+
+A stroke may end away from where it began: a server lands in the court. The player then goes on from there
+instead of sliding back: while the stroke fades out, the player is moved on by as much as the body loses.
 
 ### The serve
 
@@ -119,9 +143,10 @@ so the strings meet the ball the swing alone would miss. How well the player sto
 how good the shot is; the reach only shows it. The head follows the ball all the time.
 
 {{< callout type="info" >}}
-**In the code:** `scenes/player/player_animator.gd` (blending, cadence, the stroke clock and its
-markers), `scenes/player/swing_timer.gd` (preparing, holding and swinging), `scenes/player/model.gd`
+**In the code:** `scenes/player/player_animator.gd` (blending, the stroke clock and its
+markers), `scenes/player/gait_clock.gd` (gaits and steps), `scenes/player/rig/footwork_modifier.gd`
+(feet on the ground), `scenes/player/swing_timer.gd` (preparing, holding and swinging), `scenes/player/model.gd`
 (the body, contact points, height blends, reach and head), `scenes/player/rig/` (the skeleton
-profile, the import scripts and the reach), `tools/blender/export_player_assets.py` (the export
+profile, the import scripts, the reach, and changes from one movement into another: `rotation_inertia.gd`), `tools/blender/export_player_assets.py` (the export
 from Blender). [Animators](../../contribute/animation/) describes how to add new animations.
 {{< /callout >}}
