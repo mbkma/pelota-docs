@@ -139,7 +139,8 @@ clay, bounces and slides throw up dust.
 
 Players start to sweat after the first minute of the match. After two or three games it shows on
 the skin and as dark patches on the shirt; on clay and grass the shoes, socks, legs and clothes get
-dirty as well. In long matches both go on slowly.
+dirty as well. In long matches both go on slowly. A soaked shirt sticks to the back and the chest, and
+when the ends are changed the player puts on a dry one.
 
 ## The crowd
 

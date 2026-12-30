@@ -23,9 +23,9 @@ box diagonally opposite the server.
 
 | Moment | Wait |
 |---|---|
-| After a first serve fault or a let | The ball flies on for **2 s**, then the server serves again |
+| After a first serve fault or a let | The ball flies on for **1.2 s**, then the server serves again |
 | Before the match | The players **warm up** for about 40 s: they rally through the middle, while the broadcast compares them and shows facts about each one. Then the umpire says "Ready? Play." |
-| After a point | At least **3.5 to 5 s** (2 s more after a game), and until the umpire and the commentators have finished |
+| After a point | At least **2.2 to 3.4 s** (1 s more after a game), and until the umpire has called the score. The commentators end with the sentence they are in |
 | AI server | waits **2 s** before tossing the ball |
 | Serve clock | **25 s** shown on the stadium clocks |
 
