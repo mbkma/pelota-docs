@@ -66,6 +66,13 @@ moment before contact) and the ball gave you time. A hard, fast ball or a deep b
 baseline rushes you: those shots come back with less pace and less control, whatever you do.
 Against such balls, play safe and deep; attack the short and slow ones.
 
+## 4. Watch the wind
+
+In a match, an arrow on the screen shows where the wind blows as you look at the court, with its speed
+and the temperature. It stays away on calm, mild days. Your player allows for most of the wind, but not all:
+aim farther from the lines, above all when the wind blows toward them. With the shot ratings
+turned on, a ball that missed because of it is marked **WIND**. **Options → Gameplay → Weather** turns the weather off.
+
 ## The rating above your player
 
 After each shot a word appears above your player:

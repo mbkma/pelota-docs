@@ -29,6 +29,19 @@ The first start takes a while because Godot imports all models and textures.
 {{< /tab >}}
 {{< /tabs >}}
 
+## Internet access
+
+Pelota needs no internet. If there is a connection, it does two things at every start:
+
+- It gets the current ATP singles ranking (from ESPN) and gives the players their real ranks. Players
+  outside the published top 150 come right behind it. A career or tournament you have begun keeps
+  its own ranking and draw, and the players keep their strength.
+- It asks GitHub for the latest release. If it is newer than your version, **Get Version …** in the
+  main menu opens the download page.
+
+Nothing about you is sent. Turn it off under **Options → Interface → Internet Access**; the game then
+keeps the last ranking it got.
+
 ## Game modes
 
 **Match**
@@ -54,6 +67,8 @@ The first start takes a while because Godot imports all models and textures.
   ball whenever you are ready (<kbd>E</kbd> or the right trigger). After each of your shots the
   screen shows whether it landed **IN** or **OUT** (or went into the **NET**) and how fast it was.
   This is the best place to learn the timing.
+  <kbd>T</kbd> opens lessons and drills with medals. In the **Rallies** you play whole rallies with a
+  partner: cross-court and then down the line, approach and volley, or a serve and the attack after it.
 
 {{< fig src="images/screenshots/training-in-position.jpg" caption="Training: the ball machine is on the far baseline. The green ring and line at your feet show where you can meet the incoming ball; the big ring on the far side shows where your shot will land." >}}
 

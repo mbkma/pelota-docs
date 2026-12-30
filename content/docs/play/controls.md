@@ -42,6 +42,9 @@ the closer to contact, the better (see [Hitting well](../hitting-well/)). If you
 holding the button when the racket meets the ball, the ball still goes the way you aim, but it
 is weak: slower, shorter and less wide.
 
+The slice button plays a slice on both sides, forehand and backhand. It is slower and stays low after
+the bounce: good for reaching a wide ball or making the opponent bend down.
+
 ## Serve
 
 1. Before the serve, left and right slide you along the baseline.

@@ -39,6 +39,9 @@ recover to between the points, slowly: after three long sets an average player h
 with little endurance less, and nobody falls below about a third. In a career, a player who
 comes on court with low **energy** starts there: with none, at 55%.
 
+**In the heat** (above 25 °C, fully at 40 °C) running and strokes cost up to 40% more, up to 25% less comes
+back, and players sweat up to twice as fast.
+
 **When tired:**
 
 | | Fresh | Exhausted |

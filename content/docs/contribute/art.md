@@ -155,7 +155,8 @@ To add a stadium, add a folder, a builder and a resource, and list the resource 
 
 The **smaller tournaments** have a `Venue` each in `venues/tour/`, which share the stadiums in
 `club/`, `town/`, `ring/`, `arena/` and `hall/`. Give a tournament another look in the inspector: seat,
-wall, trim and canvas color, the colors of a hard court, and how full it is. For another stadium,
+wall, trim and canvas color, the colors of a hard court, and how full it is. The speed and bounce of its court, its
+altitude, usual temperature and wind are set there, too. For another stadium,
 change its paths and the place of the floodlights. What stands around them (trees, houses, tents,
 fences) is built by `venue_scenery.gd` from the materials in `venues/scenery/`, whose textures
 `pelota-files/logos/make_scenery_textures.py` draws. The training ground is in `practice/`, with a

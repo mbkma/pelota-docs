@@ -48,6 +48,9 @@ teams of three play for their country, and the **Olympic Tournament** every four
 silver and bronze. Only the best of a country are picked. They bring no points and no prize money, but
 a lot of popularity and reputation.
 
+Every tournament has a **court of its own**, slower or faster and with a lower or higher bounce than others
+of its surface, and its usual weather. The calendar shows both when you pick a week.
+
 In your own country you get a wild card where your ranking is not enough. Play your tournament, or
 simulate it.
 

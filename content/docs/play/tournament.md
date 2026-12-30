@@ -17,6 +17,12 @@ can only meet in the final, the first four not before the semifinals, the first 
 before the quarterfinals, and so on. Everybody else is drawn at random. If you pick a player
 outside the field (Roger Federer or Rafael Nadal, listed under **Retired** at the end), you take the place of number 128.
 
+## Court and weather
+
+Below the name of the tournament you see how its court plays (speed and bounce) and which weather to
+expect. Each match then has its own wind and temperature, which stay the same when you continue a saved
+one.
+
 ## Your matches and the others
 
 The draw screen shows every round: who plays whom, the seeds in brackets, and the scores of the
