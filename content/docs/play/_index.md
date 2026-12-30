@@ -31,7 +31,7 @@ The first start takes a while because Godot imports all models and textures.
 
 ## Internet access
 
-Pelota needs no internet. If there is a connection, it does two things at every start:
+Pelota needs no internet, except to [play online](online/). If there is a connection, it does two things at every start:
 
 - It gets the current ATP singles ranking (from ESPN) and gives the players their real ranks. Players
   outside the published top 150 come right behind it. A career or tournament you have begun keeps
@@ -39,7 +39,7 @@ Pelota needs no internet. If there is a connection, it does two things at every 
 - It asks GitHub for the latest release. If it is newer than your version, **Get Version …** in the
   main menu opens the download page.
 
-Nothing about you is sent. Turn it off under **Options → Interface → Internet Access**; the game then
+Nothing about you is sent. Turn these two off under **Options → Interface → Internet Access**; the game then
 keeps the last ranking it got.
 
 ## Game modes
@@ -51,6 +51,10 @@ keeps the last ranking it got.
   the ball bounces differently on each. The match is saved after
   every point: quit any time and pick it up again with **Continue Match** in the main menu,
   from the point you were playing. Starting a new match replaces the saved one.
+
+**Play Online**
+: A match against a friend at another computer. One of you hosts it, the other joins with a code. See
+  [Playing online](online/).
 
 **Grand Slam Tournament**
 : Play the men's singles of the Australian Open, Roland-Garros, Wimbledon or the US Open as one of the 128 best ranked ATP players: seven
@@ -86,4 +90,5 @@ and if that misses too it is a double fault and the point goes to your opponent.
   {{< card link="controls" title="Controls" icon="cursor-click" >}}
   {{< card link="hitting-well" title="Hitting well" icon="sparkles" >}}
   {{< card link="tournament" title="Grand Slams" icon="trophy" >}}
+  {{< card link="online" title="Playing online" icon="globe-alt" >}}
 {{< /cards >}}
