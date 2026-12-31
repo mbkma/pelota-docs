@@ -68,10 +68,10 @@ keeps the last ranking it got.
 
 **Training**
 : You alone on a training court with a ball machine on the far baseline, on hard court, clay or grass. Move around freely and ask for a
-  ball whenever you are ready (<kbd>E</kbd> or the right trigger). After each of your shots the
+  ball whenever you are ready (<kbd>E</kbd> or the right shoulder button). After each of your shots the
   screen shows whether it landed **IN** or **OUT** (or went into the **NET**) and how fast it was.
-  This is the best place to learn the timing.
-  <kbd>T</kbd> opens lessons and drills with medals. In the **Rallies** you play whole rallies with a
+  This is the best place to learn the strokes.
+  <kbd>T</kbd> opens lessons and drills with medals. **Reading the Ball** trains the right answer to each kind of ball. In the **Rallies** you play whole rallies with a
   partner: cross-court and then down the line, approach and volley, or a serve and the attack after it.
 
 {{< fig src="images/screenshots/training-in-position.jpg" caption="Training: the ball machine is on the far baseline. The green ring and line at your feet show where you can meet the incoming ball; the big ring on the far side shows where your shot will land." >}}

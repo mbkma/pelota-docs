@@ -30,6 +30,21 @@ on a rail. It always looks straight down the court: instead of turning it follow
 sideways, about two thirds of the way and a little late, with a top speed like a real dolly's. There
 is one behind each baseline (`cameras/rail_camera.gd`), so it also works in split screen.
 
+## High balls and small courts
+
+The cameras behind the baselines tilt up when a lob or a smash ball would leave the picture, and come back
+down with it (`cameras/high_ball_tilt.gd`). The practice courts have no stands to put cameras in, so they
+bring their own places: `scenes/environments/venues/practice/cameras.tscn`. Move a camera there in the
+editor, and its twin behind the other baseline follows. Any venue can have such a scene (`camera_places`).
+
+## The player view
+
+"Player View" shows the match through the player's eyes (`scenes/player/player_eyes.gd`). The camera sits at
+the eyes of the final pose, without the small bobbing of the steps. It looks over the net at the opponent and
+turns after the ball just as far as it needs to keep it in view, never so far that the court is lost. The
+view angle is constant, so a ball that grows quickly really is a fast one. How far and how quickly the gaze
+turns is set on the `FirstPersonCamera` node of `player.tscn`.
+
 ## The score panel
 
 The score panel in the bottom left is the one of the US Open 2025 broadcast: a row per player

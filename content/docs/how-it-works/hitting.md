@@ -11,20 +11,42 @@ early** the ball is taken.
 
 {{< fig src="images/diagrams/hitting.svg" caption="What goes into a shot: two speeds, and what decides how much of them comes through." width="680px" >}}
 
+## Reading the ball (human player)
+
+By default a human player has nothing to time. Each incoming ball gets a hidden **limit**, and each shot
+a **demand**. Within the limit a shot is reliable. Beyond it the landing area grows, the ball ends in
+the net more often, and the shot loses pace.
+
+| | Number |
+|---|---|
+| Limit of a neutral ball, average stroke | 0.50 |
+| Sits up (slow, short, above the net) | up to +0.65 |
+| Deep / fast | up to −0.36 / −0.22 |
+| Kicks up / low | up to −0.35 / −0.32 |
+| On the run or wide / decided late | up to −0.50 / −0.30 |
+| Demand: high / rally / attack | 0.08 / 0.35 / 0.85 |
+| Demand: slice / lob | 0.15 / 0.05 |
+| Change of direction | up to +0.55, more for a fast ball |
+
+A low ball does not lower the limit of a slice. The CPU weighs its shots by the same limits. All the numbers
+are in `scenes/player/controllers/ball_limits.tres`. The section on timing below applies when
+**Options → Gameplay → Hitting** is set to **Timing**.
+
 ## Shot speed
 
 | Stroke | Rally speed | Extra attacking pace |
 |---|---|---|
-| Forehand | 33–38 m/s (119–137 km/h) | 10–14 m/s |
-| Backhand | 31.5–36 m/s | 8–12 m/s |
+| Forehand | 33–38 m/s (119–137 km/h) | 7–10 m/s |
+| Backhand | 29–33.5 m/s (104–121 km/h) | 6–9 m/s |
 | Slice | 22–26 m/s | 4 m/s |
 | Drop shot | 9–13 m/s | none |
 | Volley | 14–18 m/s plus 55% of the incoming ball's speed | 6 m/s on a high ball |
 
 The ranges go from the weakest to the best player at that stroke. For example, a perfect
-forehand of the best player reaches about 52 m/s (187 km/h). The rally speeds come from
+forehand of the best player reaches about 48 m/s (173 km/h). The rally speeds come from
 Hawk-Eye tracking of the Australian Open: a pro's rally ball leaves the racket at about
-125–130 km/h, crosses the net about 0.55 m above the cord and peaks at about 1.7 m.
+125–130 km/h, crosses the net about 0.55 m above the cord and peaks at about 1.7 m. A backhand is about 14 km/h slower and has a third less topspin, as in the ATP's
+tracking (see [Compared with real tennis](../ai/#compared-with-real-tennis)).
 
 ## Timing (human player)
 
@@ -125,9 +147,16 @@ the ball at the point of the window closest to them. The AI chooses by its play 
 
 ## Serves
 
-A serve's speed depends on serve power (47–58 m/s, 169–209 km/h, for a flat first serve). A
-slice serve has 87.5% and a kick serve 76% of that speed, traded for spin. Second serves are
-slower. For a human player, the serve's timing works like a shot's, with a perfect window of
+A serve's speed depends on serve power, about 1 km/h per point: a flat first serve of an average tour
+player (77) flies at about 187 km/h, one of the best servers (96) reaches 205 and a weak one (61) 170,
+as in the ATP's tracking. A slice serve has 90% and a kick serve 82% of that speed, traded for spin. Second
+serves are slower.
+
+When **reading the ball**, the choice sets the risk. A normal first serve goes in about two times out of
+three. Held on **attack** it is faster but goes in only about every other time, and held on **high** it is
+slower and almost always in. A more precise server misses less.
+
+When hitting by **timing**, the serve's timing works like a shot's, with a perfect window of
 0.08 s: an untimed serve keeps 72% of its speed, a perfect one all of it.
 
 {{< callout type="info" >}}

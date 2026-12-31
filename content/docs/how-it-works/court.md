@@ -37,7 +37,8 @@ with a forehand, a ball on their left with a backhand. For the player on the pos
 their right is the positive x side.
 
 Your controls follow the screen instead: pushing "up" moves you up the screen. The game turns
-your input by the camera's direction, so the controls feel the same at both ends of the court.
+your input by the camera's direction, so the controls feel the same at both ends of the court. In the
+player view "up" is always toward the net, wherever the player looks.
 
 {{< callout type="info" >}}
 **In the code:** `scripts/core/game_constants.gd` (court dimensions), `scenes/court/court.gd`

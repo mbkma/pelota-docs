@@ -152,9 +152,30 @@ Australian Open. In AI-against-AI matches:
 | First serve faults | 34% | 36% |
 | Second serve faults | 6.5% | ~7% |
 | Aces (share of points) | 6.5% | 7% |
-| Points won by the server | 56% | 62% |
+| Points won by the server | 60% | 62% |
 
 (Medians; the Pelota values come from about 325 points between AI players.)
+
+The strokes on their own follow the averages the ATP publishes from its ball tracking, for you as for the
+computer (averages over all kinds of topspin shots; the spin is what the ball's dip in Pelota corresponds to):
+
+| | Computer | You, rallying | ATP tour |
+|---|---|---|---|
+| Forehand speed | 119 km/h | 125 km/h | 121–126 km/h |
+| Forehand spin | 2750 rpm | 2830 rpm | 2700–2850 rpm |
+| Backhand speed | 114 km/h | 106 km/h | 106–110 km/h |
+| Backhand spin | 1780 rpm | 1700 rpm | 1800–2000 rpm |
+| Forehand over the net | 0.67 m | 0.61 m | 0.75 m |
+| Lands inside the baseline | 3.9–4.2 m | 3.6 m | 3.7–4.1 m |
+| First serve | 191 km/h | 189 km/h | 184–191 km/h |
+| Second serve | 154 km/h | 161 km/h | 151–152 km/h |
+
+Measured with strong players (Alcaraz, Zverev, Sinner, Ruud), who hit harder than the average of the tour.
+Sources: [ATP, Lehecka](https://www.atptour.com/en/news/forehand),
+[ATP, Fonseca](https://www.atptour.com/en/news/fonseca-infosys-atp-beyond-the-numbers-march-2025),
+[ATP, Medvedev](https://www.atptour.com/en/news/medvedev-infosys-atp-beyond-the-numbers-september-2024),
+[Tennis Creative, serves by player](https://tenniscreative.com/fastest-tennis-serve/),
+[Forehand Forensics](https://faultorfiction.substack.com/p/forehand-forensics).
 
 {{< callout type="info" >}}
 **In the code:** `scenes/player/controllers/ai_controller.gd` (phases, where to meet the ball,

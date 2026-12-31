@@ -15,7 +15,7 @@ The field is the 128 best players of the ATP ranking (as of October 1, 2026). Th
 ranked are **seeded** and kept apart in the draw, like at a real Grand Slam: the first two seeds
 can only meet in the final, the first four not before the semifinals, the first eight not
 before the quarterfinals, and so on. Everybody else is drawn at random. If you pick a player
-outside the field (Roger Federer or Rafael Nadal, listed under **Retired** at the end), you take the place of number 128.
+outside the field (Roger Federer, Rafael Nadal or Stan Wawrinka, listed under **Retired** at the end), you take the place of number 128.
 
 ## Court and weather
 

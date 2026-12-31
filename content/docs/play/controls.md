@@ -12,14 +12,54 @@ layout under **Options → Input → Keyboard Layout** (keyboard and mouse is th
 | What | Keyboard & mouse | Keyboard only | Gamepad |
 |---|---|---|---|
 | Move | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys | Left stick or D-pad |
-| Aim | Mouse | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> (during a shot) | Left stick (during a shot) |
+| Aim | Flick the mouse | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> (during a shot) | Left stick (during a shot) |
 | Topspin shot, flat serve | Left click | <kbd>J</kbd> | <kbd>A</kbd> |
 | Slice shot, slice serve | Right click | <kbd>K</kbd> | <kbd>X</kbd> |
+| Attack (hold with a shot) | <kbd>Shift</kbd> | <kbd>Shift</kbd> | Right trigger |
+| High and heavy (hold with a shot) | <kbd>Space</kbd> | <kbd>Space</kbd> | Left trigger |
 | Drop shot (drop volley at the net), kick serve | <kbd>Q</kbd> or middle click | <kbd>L</kbd> | <kbd>Y</kbd> |
-| Ask the ball machine for a ball (training) | <kbd>E</kbd> | <kbd>E</kbd> | Right trigger |
+| Ask the ball machine for a ball (training) | <kbd>E</kbd> | <kbd>E</kbd> | Right shoulder |
 | Pause / menu | <kbd>Esc</kbd> | <kbd>Esc</kbd> | Start |
 
-## Rally: one button press, three jobs
+Pelota has two ways of hitting, chosen under **Options → Gameplay → Hitting**. This page describes
+**Reading the Ball**, the default, and then [Timing](#hitting-by-timing).
+
+## Rally: watch the ball and decide
+
+Your player runs to the ball without help. Your part is to judge the ball and to say what to do
+with it:
+
+1. **How to take it.** While the ball comes, push **forward** to step in and take it early, **back**
+   to give ground, or nothing to meet it at the usual place. Push to the side as soon as you see
+   where the ball goes: your player then starts sooner.
+2. **What to play.** Press a shot button as soon as you know. The button alone plays a solid rally
+   ball. With **attack** held you go for the point, with **high** held the ball goes high and heavy
+   over the net and wins you time. You can change your mind until the racket swings, but the choice
+   then counts from there.
+3. **Where to.** Flick the mouse, the keys or the stick in the direction the ball should go. Without a
+   flick it goes deep cross court, the safest shot.
+
+There is no moment to hit and nothing to release. The earlier you decide, the better your player is
+prepared. What works then depends on the ball: see [Hitting well](../hitting-well/).
+
+The slice button plays a slice on both sides, forehand and backhand. It is slower and stays low after
+the bounce: good for reaching a wide ball or making the opponent bend down.
+
+## Serve
+
+1. Before the serve, left and right slide you along the baseline.
+2. **Press and hold** a serve button to choose the serve: flat, slice or kick (see the table), and
+   flick to where it should go in the service box.
+3. **Release** to toss the ball. The rest happens without you.
+
+Hold **attack** for full pace close to the lines, or **high** for a slower serve that is almost sure to
+go in, as for a second serve.
+
+## Hitting by timing
+
+With **Timing** chosen, you hold the shot button for power and release it at the right moment.
+
+### Rally: one button press, three jobs
 
 When the opponent's ball comes, **press and hold** a shot button. From that moment:
 
@@ -45,7 +85,7 @@ is weak: slower, shorter and less wide.
 The slice button plays a slice on both sides, forehand and backhand. It is slower and stays low after
 the bounce: good for reaching a wide ball or making the opponent bend down.
 
-## Serve
+### Serve by timing
 
 1. Before the serve, left and right slide you along the baseline.
 2. **Press and hold** a serve button to choose the serve: flat, slice or kick (see the table).
