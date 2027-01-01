@@ -30,7 +30,7 @@ A match is a handful of parts that talk to each other:
 {{< cards >}}
   {{< card link="court" title="The court" icon="map" subtitle="Dimensions and directions everything else refers to." >}}
   {{< card link="ball-physics" title="Ball physics" icon="globe-alt" subtitle="Gravity, spin, air, bounce and net; and how a shot finds its target." >}}
-  {{< card link="hitting" title="Hitting the ball" icon="sparkles" subtitle="What makes a shot fast and precise: timing, position, readiness, early or late." >}}
+  {{< card link="hitting" title="Hitting the ball" icon="sparkles" subtitle="What makes a shot fast and precise: pace, timing, position, early or late." >}}
   {{< card link="movement" title="Movement" icon="arrows-expand" subtitle="Speed by direction, backpedaling and turning, getting to the ball." >}}
   {{< card link="animation" title="Animation" icon="film" subtitle="Retargeted motion, synced gait cycles, swings that meet the ball." >}}
   {{< card link="ai" title="The AI opponent" icon="chip" subtitle="How the computer reads your shot, chooses its own and positions itself." >}}

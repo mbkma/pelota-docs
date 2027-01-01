@@ -14,7 +14,7 @@ less precisely, and recovers while standing between points.
 |---|---|---|
 | Physical | *acceleration*, *top speed*, *agility*, *stamina* | Running speed, how fast they get going, how much a sharp turn costs, the size of the stamina pool |
 | Strokes | *forehand*, *backhand*, *serve power*, *serve accuracy*, *return*, *volley*, *slice*, *topspin* | Shot speed and attacking pace per stroke, serve speed and precision, spin |
-| Precision | *accuracy*, *consistency*, *timing* | **Shot control**: how tightly shots land around the aim; *timing* also widens the perfect timing window |
+| Precision | *accuracy*, *consistency*, *timing* | **Shot control**: how tightly shots land around the aim; *timing* also widens the clean timing window |
 | Mental | *composure*, *focus*, *clutch* | How much [pressure](../mental-game/) gets through; *focus* also slows tiring and speeds recovery |
 | Tactical | *net play* | How willing the player is to come to the net and how good they are there |
 

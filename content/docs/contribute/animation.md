@@ -81,7 +81,8 @@ Add the animation to both stroke selections (the *LowSelect* and *HighSelect* no
 
 ## Looking at the animations
 
-Run `scenes/tools/animation_viewer/animation_viewer.tscn` on its own (F6 in the editor). The list has the
+Start the game from the editor and pick **Debug → Animation Viewer** in the main menu (release builds do not have
+this entry), or run `scenes/tools/animation_viewer/animation_viewer.tscn` on its own (F6). The list has the
 general animations first, then those of each player, by kind of stroke. A new clip shows up by itself: it belongs
 to a player if its name begins with the name of the player's file (`sinner_forehand`), and to a kind by the rest of
 its name. The kinds are the **Categories** of `animation_browser.tscn`.

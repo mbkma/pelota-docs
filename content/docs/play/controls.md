@@ -15,81 +15,57 @@ layout under **Options → Input → Keyboard Layout** (keyboard and mouse is th
 | Aim | Flick the mouse | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> (during a shot) | Left stick (during a shot) |
 | Topspin shot, flat serve | Left click | <kbd>J</kbd> | <kbd>A</kbd> |
 | Slice shot, slice serve | Right click | <kbd>K</kbd> | <kbd>X</kbd> |
-| Attack (hold with a shot) | <kbd>Shift</kbd> | <kbd>Shift</kbd> | Right trigger |
 | High and heavy (hold with a shot) | <kbd>Space</kbd> | <kbd>Space</kbd> | Left trigger |
 | Drop shot (drop volley at the net), kick serve | <kbd>Q</kbd> or middle click | <kbd>L</kbd> | <kbd>Y</kbd> |
 | Ask the ball machine for a ball (training) | <kbd>E</kbd> | <kbd>E</kbd> | Right shoulder |
 | Pause / menu | <kbd>Esc</kbd> | <kbd>Esc</kbd> | Start |
 
-Pelota has two ways of hitting, chosen under **Options → Gameplay → Hitting**. This page describes
-**Reading the Ball**, the default, and then [Timing](#hitting-by-timing).
+## Rally: hold for pace, let go in time
 
-## Rally: watch the ball and decide
+Your player runs to the ball without help. Your part is to judge the ball, and then one button does
+the rest:
 
-Your player runs to the ball without help. Your part is to judge the ball and to say what to do
-with it:
+1. **Hold for pace.** Press a shot button while the ball comes: your player takes the racket back. The
+   longer you hold, the harder the ball is hit. A tap plays a soft ball, about 0.4 seconds a solid rally
+   ball and 0.8 seconds the full pace. Holding longer does no harm, so you can press early and wait.
+2. **Let go for timing.** Release the button as the racket comes forward, **just before it meets the
+   ball**. Too early pulls the ball across your body, too late pushes it out to the other side, and both
+   scatter more. The pace stays the one you loaded.
+3. **Flick for direction.** Until the racket meets the ball, flick the mouse, the keys or the stick in the
+   direction it should go. Without a flick it goes deep cross court, the safest shot.
 
-1. **How to take it.** While the ball comes, push **forward** to step in and take it early, **back**
-   to give ground, or nothing to meet it at the usual place. Push to the side as soon as you see
-   where the ball goes: your player then starts sooner.
-2. **What to play.** Press a shot button as soon as you know. The button alone plays a solid rally
-   ball. With **attack** held you go for the point, with **high** held the ball goes high and heavy
-   over the net and wins you time. You can change your mind until the racket swings, but the choice
-   then counts from there.
-3. **Where to.** Flick the mouse, the keys or the stick in the direction the ball should go. Without a
-   flick it goes deep cross court, the safest shot.
+While the ball comes, the direction also says **how to take it**: push **forward** to step in and take
+it early, **back** to give ground, or nothing to meet it at the usual place. Push to the side as soon as
+you see where the ball goes: your player then starts sooner.
 
-There is no moment to hit and nothing to release. The earlier you decide, the better your player is
-prepared. What works then depends on the ball: see [Hitting well](../hitting-well/).
+With **high** pressed at any time while you hold the shot button, the ball goes high and heavy over the
+net and wins you time.
+
+You can change your mind until the racket swings: another shot button pressed while you hold one
+changes the stroke and keeps the pace, and a button pressed again after you let go starts over. If you press
+nothing at all, your player only blocks the ball back weakly.
+
+How much pace a ball takes depends on the ball: see [Hitting well](../hitting-well/).
 
 The slice button plays a slice on both sides, forehand and backhand. It is slower and stays low after
 the bounce: good for reaching a wide ball or making the opponent bend down.
+
+Holding sets the pace of every stroke. A **lob** gets lower and faster, a **drop shot** flatter and longer, a
+**smash** harder. A **volley** is a short punch, so it is fully loaded after 0.4 seconds already, and it forgives
+a lot of bad timing. Press early for a smash: your player has to get under the ball.
+
+The drop shot button plays a **drop volley** when you take the ball before it bounces: a tap just before contact
+is enough. Drop shots and drop volleys need feel, and feel is timing. Well timed they die right behind the net,
+badly timed they sit up and go long.
 
 ## Serve
 
 1. Before the serve, left and right slide you along the baseline.
-2. **Press and hold** a serve button to choose the serve: flat, slice or kick (see the table), and
-   flick to where it should go in the service box.
-3. **Release** to toss the ball. The rest happens without you.
+2. **Press and hold** a serve button to choose the serve: flat, slice or kick (see the table). The longer
+   you hold, the faster and the riskier the serve. Flick to where it should go in the service box.
+3. **Release** to toss the ball.
+4. **Press any shot button as the racket meets the ball**, just before contact. Too early sends the serve
+   long, too late into the net.
 
-Hold **attack** for full pace close to the lines, or **high** for a slower serve that is almost sure to
-go in, as for a second serve.
-
-## Hitting by timing
-
-With **Timing** chosen, you hold the shot button for power and release it at the right moment.
-
-### Rally: one button press, three jobs
-
-When the opponent's ball comes, **press and hold** a shot button. From that moment:
-
-1. **Your player moves to the ball on their own**, but only at a jogging pace. You should already
-   be close: good footwork before you press is what makes the shot good. With keyboard and
-   mouse, <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> keep moving you; let go of them
-   and your player jogs to the ball on their own.
-2. **You aim the shot.** A ring on the opponent's side shows where the ball will land.
-   - **Mouse:** move the mouse; the ring follows it.
-   - **Keyboard only:** the keys you hold pick one of nine zones: <kbd>A</kbd> or <kbd>D</kbd>
-     a side, <kbd>W</kbd> deep, <kbd>S</kbd> short, two keys a corner, no key the middle. The
-     zone you hold when you **release** the button counts, so you can let go of the keys after.
-   - **Gamepad:** the stick aims instead of moving you, and the aim stays where you leave it
-     when the stick springs back.
-3. **Holding the button charges power.** About 0.8 seconds of holding gives the full attacking
-   pace.
-
-**Release the button just before the racket meets the ball.** That release is your timing:
-the closer to contact, the better (see [Hitting well](../hitting-well/)). If you are still
-holding the button when the racket meets the ball, the ball still goes the way you aim, but it
-is weak: slower, shorter and less wide.
-
-The slice button plays a slice on both sides, forehand and backhand. It is slower and stays low after
-the bounce: good for reaching a wide ball or making the opponent bend down.
-
-### Serve by timing
-
-1. Before the serve, left and right slide you along the baseline.
-2. **Press and hold** a serve button to choose the serve: flat, slice or kick (see the table).
-   While you hold it, you aim into the service box as for a shot.
-3. **Release** to toss the ball. With the keyboard only, the zone you hold then counts.
-4. **Press any serve button again right before the racket meets the ball.** The closer to the
-   contact, the faster and more precise the serve. A serve you do not time is slow and wild.
+Hold **high** with the serve button for a slower serve that is almost sure to go in, as for a second
+serve.

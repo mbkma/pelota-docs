@@ -11,11 +11,20 @@ early** the ball is taken.
 
 {{< fig src="images/diagrams/hitting.svg" caption="What goes into a shot: two speeds, and what decides how much of them comes through." width="680px" >}}
 
-## Reading the ball (human player)
+## Pace and the limit of the ball (human player)
 
-By default a human player has nothing to time. Each incoming ball gets a hidden **limit**, and each shot
-a **demand**. Within the limit a shot is reliable. Beyond it the landing area grows, the ball ends in
-the net more often, and the shot loses pace.
+How long the button is held gives the **load**, from 0 for a tap to 1 after 0.8 s. The load alone sets the pace:
+
+| | Tap | Full load |
+|---|---|---|
+| Share of the rally speed | 62% | 97% |
+| Share of the attacking pace | none | 75% |
+| Height over the net cord aimed for | 0.75 m | 0.1 m |
+| Distance the aim keeps from the sidelines | 1.1 m | 0.6 m |
+
+Whether that works depends on the ball. Each incoming ball has a hidden **limit**, and each shot a
+**demand**. Within the limit a shot is reliable. Beyond it the landing area grows and the ball ends in the
+net more often. It keeps its pace.
 
 | | Number |
 |---|---|
@@ -23,14 +32,17 @@ the net more often, and the shot loses pace.
 | Sits up (slow, short, above the net) | up to +0.65 |
 | Deep / fast | up to −0.36 / −0.22 |
 | Kicks up / low | up to −0.35 / −0.32 |
-| On the run or wide / decided late | up to −0.50 / −0.30 |
-| Demand: high / rally / attack | 0.08 / 0.35 / 0.85 |
-| Demand: slice / lob | 0.15 / 0.05 |
+| On the run or wide | up to −0.50 |
+| Demand: tap / half load / full load | 0.11 / 0.35 / 1.07 |
+| Demand: played high, tap to full load | 0.08 to 0.45 |
+| Demand: slice, tap to full load | 0 to 0.66 |
+| Demand: lob | 0.05 |
 | Change of direction | up to +0.55, more for a fast ball |
+| Timing: clean / worst | −0.10 / +0.22 |
 
-A low ball does not lower the limit of a slice. The CPU weighs its shots by the same limits. All the numbers
-are in `scenes/player/controllers/ball_limits.tres`. The section on timing below applies when
-**Options → Gameplay → Hitting** is set to **Timing**.
+A low ball does not lower the limit of a slice. The CPU weighs its shots by the same limits: its high ball,
+rally ball and attack stand for a fixed load each. All the numbers are in
+`scenes/player/controllers/ball_limits.gd` and `scenes/player/controllers/hit_feel.tres`.
 
 ## Shot speed
 
@@ -50,29 +62,36 @@ tracking (see [Compared with real tennis](../ai/#compared-with-real-tennis)).
 
 ## Timing (human player)
 
-Releasing the shot button is the moment of truth. The **timing quality** is 1 inside the
-perfect window just before contact and falls to 0 when the button is released 0.8 s or more too
-early. The perfect window is 0.12 s for an average player. The player's *timing* stat widens or
-narrows it (from 75% to 135%), and taking the ball early or late changes it too (see below).
+The button is best let go 0.09 s before contact, as the racket comes forward. Around that moment the
+timing is **clean** for 0.05 s to either side with an average player; the *timing* stat scales it from
+half to 1.6 times as much. Outside it the error grows to its full size over 0.3 s when too early, and over
+0.035 s when too late, so a button still held at contact is fully late.
 
-{{< fig src="images/plots/timing.svg" caption="Left: timing quality by how long before contact the button was released. Right: what a shot gets at each quality. Perfect timing is a clear step up, not just a bit better." >}}
+{{< fig src="images/plots/timing.svg" caption="Left: the error of the timing by how long before contact the button was released. Right: where a right-hander's forehand goes, seen from above." >}}
 
-Perfect timing is its own tier. Compare a release just outside the window with a perfect one:
+The error does two things, and never changes the pace:
 
-| | Worst timing | Just outside perfect | **Perfect** |
-|---|---|---|---|
-| Rally speed | 80% | 92% | **100%** |
-| Attacking pace | 0% | 50% | **100%** |
-| Spin | 85% | 105% | **130%** |
-| Landing area radius | 2.5 m | 0.9 m | **0.25 m** |
+- **It turns the shot**, by up to 7°: too early pulls it across the body, too late pushes it out.
+- **It adds to the demand**, so the same shot needs a better ball. Clean timing takes a little off it.
 
-The landing area is then scaled by the player's precision: shot control, mixed with the return
-skill for a return of serve and the net game for a volley. Pressure reduces shot control (see
-[Pressure and confidence](../mental-game/)).
+Volleys, smashes and drop shots have no limit of the ball. Their landing area follows from the timing and the
+player's touch, they turn half as far, and a volley counts as at least 70% well timed. The load sets their pace
+too:
 
-Still holding the button when the racket meets the ball means the player just blocks the ball
-back: a weak shot the aimed way at 70–90 km/h, a quarter less wide and shorter, landing 5–8 m
-behind the net (never deeper than the aim).
+| | Tap | Full load |
+|---|---|---|
+| Volley, own punch (full after 0.4 s) | 60% | 130% |
+| Smash | 78% | 110% |
+| Drop shot | 85% | 130%, and up to 1.6 m longer |
+
+A drop shot or drop volley lives from its timing: the worst one passes the net 2.2 m higher, goes 6 m longer
+and has no backspin left.
+
+A volley below the net cord takes less than half the load, one high above it all of it, and a smash from deep
+in the court a good half. Beyond that the landing area grows up to 2.6 times.
+
+A player who presses nothing just blocks the ball back: a weak shot the aimed way at 70–90 km/h, a quarter
+less wide and shorter, landing 5–8 m behind the net (never deeper than the aim).
 
 The **AI** has no button to time. Its precision comes from its stats and play style instead.
 
@@ -94,6 +113,9 @@ width and 35% of the spin), and a small random miss (up to 1.2 m): a stretched b
 it still goes about the aimed way.
 
 ## Readiness
+
+This section and the next two are about the CPU's groundstrokes. For a human player the limit of the ball
+covers the same things.
 
 The full attacking pace needs a **ready** player:
 
@@ -139,10 +161,9 @@ late end. It changes the shot:
 |---|---|---|
 | Pace | borrows up to 15% of the incoming ball's speed | keeps only half of the attacking pace |
 | Risk | up to 30% less control (half for the best timing) | none |
-| Timing window (human) | down to 60% | up to 125% |
 
-A human player chooses by where they stand: once the shot button is pressed, the player meets
-the ball at the point of the window closest to them. The AI chooses by its play style (see
+A human player chooses with the direction while the ball comes: forward for the early end, back for the
+late one, and the standard contact otherwise. The AI chooses by its play style (see
 [The AI opponent](../ai/)).
 
 ## Serves
@@ -152,16 +173,16 @@ player (77) flies at about 187 km/h, one of the best servers (96) reaches 205 an
 as in the ATP's tracking. A slice serve has 90% and a kick serve 82% of that speed, traded for spin. Second
 serves are slower.
 
-When **reading the ball**, the choice sets the risk. A normal first serve goes in about two times out of
-three. Held on **attack** it is faster but goes in only about every other time, and held on **high** it is
-slower and almost always in. A more precise server misses less.
-
-When hitting by **timing**, the serve's timing works like a shot's, with a perfect window of
-0.08 s: an untimed serve keeps 72% of its speed, a perfect one all of it.
+For a human player the load sets pace and risk: from 86% of the speed for a tap to 107% for a full load,
+while the landing area grows from 0.7 to 2.3 m and the chance to hit the net from 2 to 30%. A medium serve
+goes in about two times out of three. Held **high** it is slower and almost always in. A more precise server
+misses less. The button pressed again at contact times it with the same window as a shot: too early sends
+the ball up to 1.5 m long, too late adds up to 40% to the chance of the net.
 
 {{< callout type="info" >}}
 **In the code:** `scenes/player/player.gd` (contact: position, readiness, deep and fast balls, earliness),
-`scenes/player/controllers/human_controller.gd` (timing, aiming, charging),
+`scenes/player/controllers/human_controller.gd` (buttons, aiming, running to the ball),
+`scenes/player/controllers/human_shot.gd` (what comes of load and timing),
 `scenes/player/contact_window.gd` (the contact window),
 `scenes/player/controllers/controller.gd` (choosing the contact point),
 `scenes/player/ai/shot_executor.gd` (the AI's shots).

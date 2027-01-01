@@ -220,44 +220,50 @@ def plot_contact_window() -> None:
     save(fig, "contact_window")
 
 
-# --- Shot timing (scenes/player/controllers/human_controller.gd) -----------------------------
+# --- Shot timing (scenes/player/controllers/hit_feel.gd) --------------------------------------
 
-PERFECT_WINDOW = 0.12
-EARLIEST = 0.8
+RELEASE_TIME = 0.09
+CLEAN_TIME = 0.05
+EARLY_SPAN = 0.3
+LATE_SPAN = 0.035
+PULL_DEGREES = 7.0
 
 
-def timing_quality(seconds: float, window: float) -> float:
-    return 1.0 - clamp01((seconds - window) / (EARLIEST - window))
+def timing_error(seconds: float, skill_scale: float) -> float:
+    late_by = RELEASE_TIME - seconds
+    beyond = max(abs(late_by) - CLEAN_TIME * skill_scale, 0.0)
+    if late_by < 0.0:
+        return -min(beyond / EARLY_SPAN, 1.0)
+    return min(beyond / LATE_SPAN, 1.0)
 
 
 def plot_timing() -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.6))
-    seconds = [i / 400 for i in range(0, 361)]
-    for factor, label, color in [(1.0, "standard contact", TEAL),
-                                 (0.6, "taking it early (window × 0.6)", CORAL),
-                                 (1.25, "taking it late (window × 1.25)", AMBER)]:
-        ax1.plot(seconds, [timing_quality(s, PERFECT_WINDOW * factor) for s in seconds],
-                 color=color, lw=2.2, label=label)
-    ax1.axvspan(0, PERFECT_WINDOW, color=TEAL, alpha=0.12)
-    ax1.text(PERFECT_WINDOW / 2, 0.08, "perfect\nwindow", ha="center", fontsize=12, color=TEAL)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.8))
+    seconds = [i / 1000 for i in range(0, 501)]
+    for scale, label, color in [(1.0, "average timing", TEAL), (1.6, "best timing", BLUE),
+                                (0.5, "weak timing", CORAL)]:
+        ax1.plot(seconds, [timing_error(s, scale) for s in seconds], color=color, lw=2.2,
+                 label=label)
+    ax1.axvspan(RELEASE_TIME - CLEAN_TIME, RELEASE_TIME + CLEAN_TIME, color=TEAL, alpha=0.12)
+    ax1.text(RELEASE_TIME, -0.75, "clean", ha="center", fontsize=12, color=TEAL)
     ax1.set_xlabel("button released … s before contact")
-    ax1.set_ylabel("timing quality")
-    ax1.set_ylim(0, 1.08)
+    ax1.set_ylabel("early  ←  error  →  late", fontsize=13)
+    ax1.set_ylim(-1.1, 1.1)
     ax1.legend(fontsize=11.5, loc="upper right")
 
-    quality = [i / 200 for i in range(0, 200)]
-    ax2.plot(quality, [lerp(0.8, 0.92, q) for q in quality], color=BLUE, lw=2.2,
-             label="rally speed")
-    ax2.plot(quality, [lerp(0.0, 0.5, q) for q in quality], color=PURPLE, lw=2.2,
-             label="attack pace")
-    ax2.plot([1.0], [1.0], "o", color=AMBER, ms=12, zorder=5)
-    ax2.annotate("PERFECT: 100 % speed\nand attack pace,\n130 % spin", (1.0, 1.0),
-                 xytext=(0.03, 0.42), textcoords="data", color=AMBER, fontsize=12,
-                 arrowprops=dict(arrowstyle="->", color=AMBER))
-    ax2.set_xlabel("timing quality (just below perfect → 1)")
-    ax2.set_ylabel("share the shot gets")
-    ax2.set_ylim(0, 1.1)
-    ax2.legend(fontsize=12, loc="lower right")
+    length = 23.0
+    for error, label, color in [(-1.0, "much too early", AMBER), (0.0, "clean", TEAL),
+                                (1.0, "much too late", CORAL)]:
+        across = math.tan(math.radians(PULL_DEGREES) * error) * length
+        ax2.annotate("", (across, length), xytext=(0.0, 0.0),
+                     arrowprops=dict(arrowstyle="->", color=color, lw=2.2))
+        ax2.text(across, length + 0.8, label, ha="center", color=color, fontsize=12)
+    ax2.axhline(BASELINE, color=TEXT, lw=2)
+    ax2.text(-5.3, BASELINE + 0.5, "net", fontsize=12)
+    ax2.set_xlim(-5.5, 5.5)
+    ax2.set_ylim(0, 26)
+    ax2.set_xlabel("m to the side of the aim")
+    ax2.set_ylabel("m from the player")
     save(fig, "timing")
 
 
