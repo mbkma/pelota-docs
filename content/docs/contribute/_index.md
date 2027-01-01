@@ -12,6 +12,7 @@ these docs written, and above all people who play it and say what feels wrong.
   {{< card link="art" title="Art and models" icon="color-swatch" subtitle="Players, clothes, rackets, the stadium, textures." >}}
   {{< card link="animation" title="Animation" icon="film" subtitle="Strokes and footwork: from Blender or motion capture into the game." >}}
   {{< card link="translation" title="Translation" icon="translate" subtitle="Bring Pelota to your language." >}}
+  {{< card link="mods" title="Making mods" icon="puzzle" subtitle="Add players, rackets, venues and more without programming." >}}
   {{< card link="docs" title="Documentation" icon="document-text" subtitle="Improve these pages, add diagrams and plots." >}}
   {{< card link="testing" title="Playing and testing" icon="chat-alt-2" subtitle="Report bugs, give feedback on how it feels." >}}
 {{< /cards >}}
