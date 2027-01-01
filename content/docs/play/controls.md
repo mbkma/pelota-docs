@@ -31,8 +31,9 @@ the rest:
 2. **Let go for timing.** Release the button as the racket comes forward, **just before it meets the
    ball**. Too early pulls the ball across your body, too late pushes it out to the other side, and both
    scatter more. The pace stays the one you loaded.
-3. **Flick for direction.** Until the racket meets the ball, flick the mouse, the keys or the stick in the
-   direction it should go. Without a flick it goes deep cross court, the safest shot.
+3. **Aim anywhere.** Until the racket meets the ball, the shot goes where the stick points: left, right,
+   deep, short and everything in between. Let go of the stick and the aim stays. The mouse moves the aim,
+   and so do held keys. Without an aim the ball goes cross court, the safest shot.
 
 While the ball comes, the direction also says **how to take it**: push **forward** to step in and take
 it early, **back** to give ground, or nothing to meet it at the usual place. Push to the side as soon as
@@ -62,7 +63,7 @@ badly timed they sit up and go long.
 
 1. Before the serve, left and right slide you along the baseline.
 2. **Press and hold** a serve button to choose the serve: flat, slice or kick (see the table). The longer
-   you hold, the faster and the riskier the serve. Flick to where it should go in the service box.
+   you hold, the faster and the riskier the serve. Aim where it should go in the service box.
 3. **Release** to toss the ball.
 4. **Press any shot button as the racket meets the ball**, just before contact. Too early sends the serve
    long, too late into the net.

@@ -222,11 +222,11 @@ def plot_contact_window() -> None:
 
 # --- Shot timing (scenes/player/controllers/hit_feel.gd) --------------------------------------
 
-RELEASE_TIME = 0.09
-CLEAN_TIME = 0.05
+RELEASE_TIME = 0.12
+CLEAN_TIME = 0.08
 EARLY_SPAN = 0.3
 LATE_SPAN = 0.035
-PULL_DEGREES = 7.0
+PULL_DEGREES = 4.0
 
 
 def timing_error(seconds: float, skill_scale: float) -> float:

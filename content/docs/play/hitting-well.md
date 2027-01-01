@@ -21,7 +21,7 @@ inside.
 | Low slice | **Slice** it back, or roll it cross court | Full pace from below the net |
 | Wide, on the run | **High** cross court, a slice or a lob | Going for the line |
 | Low volley, below the net | A **short** hold, deep | Punching it hard |
-| Neutral rally ball | **Medium pace** cross court and wait | Forcing a winner |
+| Neutral rally ball | **Medium pace** cross court, or full pace if you time it well | Full pace, badly timed |
 
 Changing the direction of a ball is harder than sending it back where it came from, above all when it
 is fast. A strong stroke of your player allows more than a weak one.
@@ -29,11 +29,11 @@ is fast. A strong stroke of your player allows more than a weak one.
 ## Let go at the right moment
 
 The best moment is about a tenth of a second before the racket meets the ball, as it comes forward. An
-average player has about 0.05 seconds to either side of it, one with good timing more, a tired one less.
+average player has about 0.08 seconds to either side of it, one with good timing more, a tired one less.
 
 | You let go | What happens |
 |---|---|
-| Just before contact | The ball goes where you aim, and allows a little more pace |
+| Just before contact | The ball goes where you aim, and allows much more pace |
 | Too early | It is pulled across your body: a right-hander's forehand goes too far left |
 | Too late, or never | It is pushed out to the other side: a right-hander's forehand goes too far right |
 
@@ -49,11 +49,12 @@ Nothing on the court points at the ball or shows where your shot will land. You 
 instead: a ball struck well sounds full, a strained or mistimed one dull and long. A gamepad ticks once when
 the full pace is loaded, and rumbles harder after a bad hit. The markers, the stroke indicator over your
 player (it grows with the pace and turns green when it is time to let go) and the shot ratings can be turned
-on in **Options → Interface**.
+on in **Options → Interface**. So can the **Shot Line**, which draws in matches and in the training where
+your shot will fly, as in the tutorial.
 
 ## Practice
 
-In the tutorial (**How to Play**) a line shows how the ball would fly if you let go now. It changes while you
+In the tutorial (**How to Play**) a line shows where the ball will fly. It changes while you
 hold the button and aim, and turns from red through amber to green: green means let go. The list after every
 ball tells you whether you were on time. In the training, the drills under **Reading the Ball** (<kbd>T</kbd>) take one kind of ball each. **Patience** is
 a rally in which you wait for the short ball, and **Read the Ball** mixes them all.

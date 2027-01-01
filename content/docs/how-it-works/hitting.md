@@ -20,7 +20,9 @@ How long the button is held gives the **load**, from 0 for a tap to 1 after 0.8 
 | Share of the rally speed | 62% | 97% |
 | Share of the attacking pace | none | 75% |
 | Height over the net cord aimed for | 0.75 m | 0.1 m |
-| Distance the aim keeps from the sidelines | 1.1 m | 0.6 m |
+
+The aim keeps 0.7 m from the sidelines and 1.3 m from the baseline, whatever the load, and reaches up to
+5.2 m from the net for short angles.
 
 Whether that works depends on the ball. Each incoming ball has a hidden **limit**, and each shot a
 **demand**. Within the limit a shot is reliable. Beyond it the landing area grows and the ball ends in the
@@ -39,6 +41,7 @@ net more often. It keeps its pace.
 | Demand: lob | 0.05 |
 | Change of direction | up to +0.55, more for a fast ball |
 | Timing: clean / worst | −0.10 / +0.22 |
+| Added to the limit by clean timing | +0.50 |
 
 A low ball does not lower the limit of a slice. The CPU weighs its shots by the same limits: its high ball,
 rally ball and attack stand for a fixed load each. All the numbers are in
@@ -62,8 +65,8 @@ tracking (see [Compared with real tennis](../ai/#compared-with-real-tennis)).
 
 ## Timing (human player)
 
-The button is best let go 0.09 s before contact, as the racket comes forward. Around that moment the
-timing is **clean** for 0.05 s to either side with an average player; the *timing* stat scales it from
+The button is best let go 0.12 s before contact, as the racket comes forward. Around that moment the
+timing is **clean** for 0.08 s to either side with an average player; the *timing* stat scales it from
 half to 1.6 times as much. Outside it the error grows to its full size over 0.3 s when too early, and over
 0.035 s when too late, so a button still held at contact is fully late.
 
@@ -71,8 +74,9 @@ half to 1.6 times as much. Outside it the error grows to its full size over 0.3 
 
 The error does two things, and never changes the pace:
 
-- **It turns the shot**, by up to 7°: too early pulls it across the body, too late pushes it out.
-- **It adds to the demand**, so the same shot needs a better ball. Clean timing takes a little off it.
+- **It turns the shot**, by up to 4°: too early pulls it across the body, too late pushes it out.
+- **It adds to the demand**, so the same shot needs a better ball. Clean timing raises the
+  limit instead, so that a neutral ball can be hit with nearly full pace.
 
 Volleys, smashes and drop shots have no limit of the ball. Their landing area follows from the timing and the
 player's touch, they turn half as far, and a volley counts as at least 70% well timed. The load sets their pace
